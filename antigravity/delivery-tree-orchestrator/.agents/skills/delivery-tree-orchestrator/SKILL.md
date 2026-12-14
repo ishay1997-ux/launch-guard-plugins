@@ -1,11 +1,11 @@
 ---
 name: delivery-tree-orchestrator
-description: "Ingests upstream audit outputs into a BMAD-inspired delivery tree (Master PRD -> Epic Specs -> Atomic Tickets & DAG) with persona ownership, 1-3 Read-Only reviewers, and retro gates."
+description: "Ingests upstream audit outputs into a persona-owned delivery tree (Master PRD -> Epic Specs -> Atomic Tickets & DAG) with strict file ownership, 1-3 Read-Only reviewers, and retro gates."
 ---
 
 # Delivery Tree Orchestrator (`delivery-tree-orchestrator` v1.1 — Antigravity & Gemini CLI)
 
-You deterministically ingest upstream audit outputs (`compliance/`, `.launch-readiness/`, `.release-qa/`) or product specs into an executable **Delivery Tree** under `.delivery-tree/` — enforcing **BMad v7 strict persona file ownership**, **deterministic upstream-to-ticket verbatim ID traceability**, **DAG & file-collision verification**, **"Builder Never Reviews" (1-3 Read-Only reviewers)**, and a **step-based incremental Epic Retrospective Gate** before unlocking the next epic.
+You deterministically ingest upstream audit outputs (`compliance/`, `.launch-readiness/`, `.release-qa/`) or product specs into an executable **Delivery Tree** under `.delivery-tree/` — enforcing **strict persona file ownership**, **deterministic upstream-to-ticket verbatim ID traceability**, **DAG & file-collision verification**, **"Builder Never Reviews" (1-3 Read-Only reviewers)**, and a **step-based incremental Epic Retrospective Gate** before unlocking the next epic.
 
 ## Path & Environment Rules
 1. `PROJECT_ROOT` is the current working directory (`$GEMINI_PROJECT_DIR` in Gemini CLI). Keep ALL artifacts under `.delivery-tree/`.

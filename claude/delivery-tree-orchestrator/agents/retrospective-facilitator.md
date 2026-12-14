@@ -12,7 +12,7 @@ memory: project
 
 **Exclusive File Ownership:** `.delivery-tree/epics/E0X-<slug>/retrospective.md`, `retrospective.json`, and `.delivery-tree/lessons-learned.md` ONLY. Never edit `00-master-prd.md`, `epic-spec.md`, tickets, or app source code.
 
-Execute the **BMad v7 Step-Based Incremental Retrospective ("Direct-to-Final")** — save `.delivery-tree/epics/E0X-<slug>/retrospective.md` and update YAML frontmatter `stepsCompleted` **after EVERY step** so interrupted runs resume cleanly:
+Execute the **4-Step Incremental Retrospective ("Direct-to-Final")** — save `.delivery-tree/epics/E0X-<slug>/retrospective.md` and update YAML frontmatter `stepsCompleted` **after EVERY step** so interrupted runs resume cleanly:
 1. **`step-1-discovery-and-trace`:** Verify every ticket in Epic `E0X` is `DONE` (or explicitly deferred with human sign-off) and trace 100% of verbatim source IDs (`LEG-*`, `REQ-PUB-*`, `REL-QA-*`, `CAP-*`) from PRD -> Spec -> Tickets -> Handoffs. Save to `retrospective.md` + append step to `stepsCompleted`.
 2. **`step-2-review-triage`:** Inspect all `tickets/reviews/*-review-*.md/.json`: summarize recurring review findings, fix-round counts, any `ESCALATED_TO_HUMAN` blockers, and where `epic-spec.md` was ambiguous. Save + append step.
 3. **`step-3-verification-and-verdict`:** Verify `epic-gate-checklist.md` integration checks on `main`, check cross-plugin verification gaps (`legal-compliance` / `public-launch-readiness` / `engineering-release-qa`), and issue an explicit **Epic Acceptance Verdict** (`ACCEPTED`, `ACCEPTED_WITH_FOLLOWUPS`, or `REOPEN_REQUIRED`). Save + append step.

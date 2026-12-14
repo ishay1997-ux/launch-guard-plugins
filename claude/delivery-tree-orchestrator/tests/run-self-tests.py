@@ -99,7 +99,7 @@ def run_tests(root: str) -> dict:
     ok4 = p4_ok.returncode == 0 and "outside allowed_files" in v_str and "reviewed own ticket" in v_str and r4_esc.get("verdict") == "ESCALATED_TO_HUMAN"
     add("DT-04-BUILDER-REVIEWER-GATE", ok4, "Valid 2-reviewer PASS; caught out-of-bounds, self-review, and >2 fix-round escalation")
 
-    # DT-05: BMAD Step-Based Retrospective Gate
+    # DT-05: Step-Based Incremental Retrospective Gate
     good_epic = os.path.join(good_tree, "epics", "E01-auth-hardening")
     p5_ok = subprocess.run([sys.executable, retro_gate, "--epic-dir", good_epic, "--json"], text=True, capture_output=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -112,7 +112,7 @@ def run_tests(root: str) -> dict:
         r5_bad = json.loads(p5_bad.stdout)
     b5 = " | ".join(r5_bad.get("issues", []))
     ok5 = p5_ok.returncode == 0 and p5_bad.returncode != 0 and "missing stepsCompleted" in b5 and "unfinished tickets" in b5 and "REOPEN_REQUIRED" in b5
-    add("DT-05-BMAD-RETROSPECTIVE-GATE", ok5, f"good_rc={p5_ok.returncode}, bad caught {len(r5_bad.get('issues', []))} retro gate violations")
+    add("DT-05-STEP-RETROSPECTIVE-GATE", ok5, f"good_rc={p5_ok.returncode}, bad caught {len(r5_bad.get('issues', []))} retro gate violations")
 
     # DT-06: Secret hook cross-platform POSIX + Windows
     sec_ok = True

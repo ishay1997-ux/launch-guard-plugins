@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic BMAD-inspired Step-Based Epic Retrospective Gate (Python 3 stdlib only).
+"""Deterministic Step-Based Epic Retrospective Gate (Python 3 stdlib only).
 
 Blocks opening Epic E0(X+1) until Epic E0X has a completed 4-step incremental retrospective,
 verbatim ID verification, an ACCEPTED verdict, and next-epic action items.
@@ -107,7 +107,7 @@ def check_retro(epic_dir: str) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify BMAD-style step-based epic retrospective before unlocking next epic.")
+    ap = argparse.ArgumentParser(description="Verify step-based incremental epic retrospective before unlocking next epic.")
     ap.add_argument("--epic-dir", required=True)
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
