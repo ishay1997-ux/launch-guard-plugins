@@ -14,4 +14,4 @@
 
 ## Fix-Verify & Drift Loops
 1. **Pre-Launch Fix-Verify Loop (`apply` -> `scan` -> `verify`):** After applying approved `P0`/`P1` fixes or wiring the accessibility widget, re-run `static-launch-scanner.py`, `merge-launch-outputs.py`, `lint-launch-prd.py`, and `launch-red-team` until verdict is `Pass` or `Conditional Pass` (zero `P0` blockers).
-2. **Ongoing Drift Loop:** When UI/share/RTL/accessibility files change later, `PostToolUse` (`check-launch-drift.sh`) alerts to re-run `scan` + `verify`, and if consent/cookies/accessibility statement text changed, flags `/legal-compliance:run drift-check`.
+2. **Ongoing Drift Loop:** When UI/share/RTL/accessibility files change later, `PostToolUse` (`check-launch-drift.sh`) alerts to re-run `scan` + `verify`, and if consent/cookies/accessibility statement text changed, flags `/legal-compliance:drift-check`.

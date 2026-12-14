@@ -60,8 +60,15 @@ def run_tests(root: str) -> dict:
     add("PL-02-STATIC-SCANNER-SIGNALS", ok2,
         f"og_issues={len(r2.get('open_graph_and_meta', {}).get('og_image_issues', []))}, missing_alt={len(r2.get('accessibility_signals', {}).get('images_missing_alt', []))}, paste={len(r2.get('accessibility_signals', {}).get('paste_blocking_detected', []))}, phys_css={len(r2.get('rtl_css_physical_properties', []))}")
 
-    p3_empty = subprocess.run([sys.executable, widget_chk, "--plugin-root", root, "--json"], text=True, capture_output=True)
-    r3_e = json.loads(p3_empty.stdout) if p3_empty.stdout.strip() else {}
+    p3_root = subprocess.run([sys.executable, widget_chk, "--plugin-root", root, "--json"], text=True, capture_output=True)
+    r3_root = json.loads(p3_root.stdout) if p3_root.stdout.strip() else {}
+    with tempfile.TemporaryDirectory() as tmp_empty:
+        slot_empty = os.path.join(tmp_empty, "assets", "accessibility-widget")
+        os.makedirs(slot_empty, exist_ok=True)
+        with open(os.path.join(slot_empty, "WIDGET-SPEC.yaml"), "w", encoding="utf-8") as f:
+            f.write('slot_status: "empty"\nwidget_name: ""\n')
+        p3_empty = subprocess.run([sys.executable, widget_chk, "--plugin-root", tmp_empty, "--json"], text=True, capture_output=True)
+        r3_e = json.loads(p3_empty.stdout) if p3_empty.stdout.strip() else {}
     with tempfile.TemporaryDirectory() as tmp:
         slot = os.path.join(tmp, "assets", "accessibility-widget")
         os.makedirs(slot, exist_ok=True)
@@ -71,8 +78,9 @@ def run_tests(root: str) -> dict:
             f.write("export function AccessibilityWidget() { return null; }\n")
         p3_ready = subprocess.run([sys.executable, widget_chk, "--plugin-root", tmp, "--json"], text=True, capture_output=True)
         r3_r = json.loads(p3_ready.stdout) if p3_ready.stdout.strip() else {}
-    add("PL-03-WIDGET-SLOT-DETECTION", r3_e.get("status") == "EMPTY_SLOT" and r3_r.get("status") == "READY",
-        f"default={r3_e.get('status')}, populated={r3_r.get('status')}")
+    add("PL-03-WIDGET-SLOT-DETECTION",
+        r3_root.get("status") == "READY" and r3_root.get("spec_slot_status") == "ready" and r3_e.get("status") == "EMPTY_SLOT" and r3_r.get("status") == "READY",
+        f"plugin={r3_root.get('status')}, empty={r3_e.get('status')}, populated={r3_r.get('status')}")
 
     with tempfile.TemporaryDirectory() as tmp:
         ld = os.path.join(tmp, ".launch-readiness")

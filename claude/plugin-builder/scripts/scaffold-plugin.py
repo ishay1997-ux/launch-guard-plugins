@@ -29,15 +29,15 @@ def scaffold_claude(out_dir: str, slug: str, description: str, version: str) -> 
     created.append(p)
 
     skill_md = f"""---
-name: run
+name: audit
 description: "{description}"
 ---
 
-# {slug} (`/{slug}:run`)
+# {slug} (`/{slug}:audit`)
 
-Replace this scaffold with your gated workflow (`preflight`, `research`, `interview`, `scan`, `verify`).
+Replace this scaffold with your gated workflow (`preflight`, `research`, `interview`, `scan`, `verify`) and split dedicated actions into `skills/<action>/SKILL.md` (e.g., `scan`, `verify`, `apply`).
 """
-    p = os.path.join(out_dir, "skills", "run", "SKILL.md")
+    p = os.path.join(out_dir, "skills", "audit", "SKILL.md")
     write_lf(p, skill_md)
     created.append(p)
 

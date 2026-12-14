@@ -12,8 +12,8 @@
 | **4. `verify`** | `public-launch-prd.md` + `launch-manifest.json` | `prd-lint.json`, `launch-red-team-report.md` (`Pass`/`Conditional Pass`/`Fail`/`Incomplete`) |
 | **5. `apply` (באישור בלבד)** | `public-launch-prd.md` מאושר + רכיב נגישות | הטמעת רכיב/תיקוני `P0/P1` + לופ `scan -> verify` |
 
-## צירוף רכיב הנגישות הגנרי שלך
-קרא את `assets/accessibility-widget/INTEGRATION.md` — בפרומפט אחד תוכל לבקש מקלוד לצרף את הקבצים שלך לתא הקליטה ולעדכן את `WIDGET-SPEC.yaml`.
+## רכיב הנגישות הגנרי (`assets/accessibility-widget/`)
+הפלאגין כולל כבר את רכיב הנגישות הגנרי ל-React (`AccessibilityWidget` v1.0.0, `slot_status: "ready"`). לפרטי אינטגרציה, `peer_dependencies`, סדר ייבוא CSS ומגבלות — קרא את `assets/accessibility-widget/INTEGRATION.md` ו-`WIDGET-SPEC.yaml`.
 
 ## אימות והפעלה ב-Claude Code
 ```bash
@@ -21,4 +21,4 @@ python3 tests/run-self-tests.py --root . --json
 claude plugin validate .
 claude --plugin-dir .
 ```
-לאחר הטעינה הפעל `/public-launch-readiness:run full` (או `help`).
+לאחר הטעינה הפעל `/public-launch-readiness:audit` (או `:scan`, `:verify`, `:apply`, `:attach-widget`).

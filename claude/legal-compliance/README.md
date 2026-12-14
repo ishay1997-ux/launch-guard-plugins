@@ -8,4 +8,4 @@ python3 tests/run-self-tests.py --root . --json
 claude plugin validate .
 claude --plugin-dir .
 ```
-לאחר הטעינה הפעל `/legal-compliance:run full` (או `help` / `drift-check`).
+לאחר הטעינה הפעל `/legal-compliance:audit` (או `:scan`, `:draft`, `:verify`, `:drift-check`).

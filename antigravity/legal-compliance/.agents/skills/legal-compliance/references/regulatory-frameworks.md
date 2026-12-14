@@ -7,7 +7,7 @@
 
 ## 2. Israeli Privacy Protection Regulations — Information Security (תקנות הגנת הפרטיות — אבטחת מידע)
 - Classify applicable security tier (`יחיד` / `בסיסית` / `בינונית` / `גבוהה`) based on data types and authorized users.
-- Audit code-level controls: role-based access control, least privilege, access & security-event logging, encryption in transit (HTTPS/TLS) and at rest, password/MFA hygiene, and third-party vendor access governance (handoff technical fixes to `/engineering-release-qa:run`).
+- Audit code-level controls: role-based access control, least privilege, access & security-event logging, encryption in transit (HTTPS/TLS) and at rest, password/MFA hygiene, and third-party vendor access governance (handoff technical fixes to `/engineering-release-qa:audit`).
 
 ## 3. Israeli Anti-Spam Law — Section 30A (חוק התקשורת סעיף 30א)
 - Commercial messages (email, SMS, WhatsApp, automated calls) require **prior, explicit, separate opt-in** (never pre-ticked checkboxes or buried in ToS).
@@ -16,7 +16,7 @@
 ## 4. Cookies, Trackers, Payments, Accessibility Statement & International Frameworks
 - **Pre-Consent Trackers:** Flag analytics/ad pixels (`gtag`, `fbq`, `hotjar`, `tiktok`, `clarity`) that fire before explicit user cookie consent.
 - **Consumer Protection & Billing:** Clear pricing, renewal/cancellation terms, transaction cancellation notice (חוק הגנת הצרכן), and account/data deletion flow.
-- **Accessibility Statement (ת"י 5568):** Verify link and draft statement naming accessibility coordinator contact details (coordinate UI placement with `/public-launch-readiness:run`).
+- **Accessibility Statement (ת"י 5568):** Verify link and draft statement naming accessibility coordinator contact details (coordinate UI placement with `/public-launch-readiness:audit`).
 - **GDPR / CCPA / EU AI Act (when applicable):** Lawful basis, RoPA, DPA list for sub-processors, DSR/deletion workflow, and clear disclosure when users interact with or receive outputs from AI systems.
 
 ## 5. Mandatory Legal Boundary Rule

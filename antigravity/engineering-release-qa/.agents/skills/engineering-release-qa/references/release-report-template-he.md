@@ -9,8 +9,8 @@
 * **סיכום ספירת ממצאים:** `BLOCKER: X` | `HIGH: Y` | `MEDIUM: Z`
 * **סטטוס אבטחה והגנה מבוטים (`AppSec & Bot Defense`):** *(תמצית כיסוי OWASP/ASVS, כותרות אבטחה, Rate Limiting, Turnstile/CAPTCHA והרשאות)*
 * **הפניות צולבות לפלאגינים אחרים:**
-  * `/legal-compliance:run drift-check` *(אם שונו PII, ספקים, לוגים או מדיניות שמירה)*
-  * `/public-launch-readiness:run scan` *(אם שונו מסכים ציבוריים, טפסים או נתיבי שיתוף)*
+  * `/legal-compliance:drift-check` *(אם שונו PII, ספקים, לוגים או מדיניות שמירה)*
+  * `/public-launch-readiness:scan` *(אם שונו מסכים ציבוריים, טפסים או נתיבי שיתוף)*
 
 ## 2. ממצאים הנדסיים מדורגי חומרה (`REL-QA-XX`)
 לכל ממצא ציין:

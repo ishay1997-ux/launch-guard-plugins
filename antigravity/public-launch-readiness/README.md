@@ -6,4 +6,4 @@
 ```bash
 python3 tests/run-self-tests.py --root . --json
 ```
-לאחר מכן הפעל `/public-launch-readiness full` (או `help`). לפירוט מלא של הקלטים והפלטים ראה `.agents/skills/public-launch-readiness/references/workflow-io-map.md` ולצירוף רכיב הנגישות ראה `assets/accessibility-widget/INTEGRATION.md`.
+לאחר מכן הפעל `/public-launch-readiness full` (או `help`). לפירוט מלא של הקלטים והפלטים ראה `.agents/skills/public-launch-readiness/references/workflow-io-map.md`, ולפרטי רכיב הנגישות המובנה (`AccessibilityWidget` v1.0.0, `slot_status: "ready"`), תלויותיו ומגבלותיו ראה `assets/accessibility-widget/INTEGRATION.md` ו-`WIDGET-SPEC.yaml`.

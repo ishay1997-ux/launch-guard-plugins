@@ -1,0 +1,751 @@
+/* ============================================================
+   WIDGET SYSTEM RULES — PART A (relocated verbatim from the host's globals.css on 06/09/2026;
+   generic host rules). Part A loads BEFORE Part B below, preserving the cascade
+   order the site had when the two files were separate. Do not reorder.
+   KNOWN DEBT: Parts A and B implement the same features twice with slightly different
+   selector exclusions; Part B wins on ties. Reconcile feature-by-feature with a visual check
+   (phase 2) — do not edit Part A expecting an effect until then.
+   ============================================================ */
+/* ============================================================
+   ACCESSIBILITY SYSTEM RULES (תקן ישראלי 5568 / WCAG 2.1 AA & AAA)
+   ============================================================ */
+
+/* CSS Variables for Dynamic Font & Color Adjustments */
+:root {
+  --a11y-custom-bg: transparent;
+  --a11y-custom-heading: inherit;
+  --a11y-custom-text: inherit;
+}
+
+/* ============================================================
+   1. DARK HIGH CONTRAST (ניגודיות כהה - שחור מוחלט / צהוב בוהק / ציאן)
+   WCAG 2.1 AAA / תקן 5568
+   ============================================================ */
+html.a11y-contrast-dark,
+html.a11y-contrast-dark body {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+}
+
+/* Force pure black backgrounds and bright yellow borders across all containers */
+html.a11y-contrast-dark body,
+html.a11y-contrast-dark main,
+html.a11y-contrast-dark section,
+html.a11y-contrast-dark header,
+html.a11y-contrast-dark footer,
+html.a11y-contrast-dark nav,
+html.a11y-contrast-dark aside,
+html.a11y-contrast-dark article,
+html.a11y-contrast-dark div:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-contrast-dark form:not(.a11y-ignore *),
+html.a11y-contrast-dark dialog,
+html.a11y-contrast-dark table,
+html.a11y-contrast-dark thead,
+html.a11y-contrast-dark tbody,
+html.a11y-contrast-dark tr,
+html.a11y-contrast-dark th,
+html.a11y-contrast-dark td,
+html.a11y-contrast-dark ul,
+html.a11y-contrast-dark ol,
+html.a11y-contrast-dark li:not(.a11y-ignore *) {
+  background-color: #000000 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html.a11y-contrast-dark *:not(.a11y-ignore):not(.a11y-ignore *) {
+  border-color: #FFFF00 !important;
+  outline-color: #FFFF00 !important;
+}
+
+/* Headings in High Contrast Bright Cyan */
+html.a11y-contrast-dark h1:not(.a11y-ignore *),
+html.a11y-contrast-dark h2:not(.a11y-ignore *),
+html.a11y-contrast-dark h3:not(.a11y-ignore *),
+html.a11y-contrast-dark h4:not(.a11y-ignore *),
+html.a11y-contrast-dark h5:not(.a11y-ignore *),
+html.a11y-contrast-dark h6:not(.a11y-ignore *),
+html.a11y-contrast-dark legend:not(.a11y-ignore *),
+html.a11y-contrast-dark th:not(.a11y-ignore *) {
+  color: #00FFFF !important;
+  background-color: transparent !important;
+}
+
+/* Text, paragraphs, labels, spans, list items in Bright Yellow */
+html.a11y-contrast-dark p:not(.a11y-ignore *),
+html.a11y-contrast-dark span:not(.a11y-ignore *),
+html.a11y-contrast-dark label:not(.a11y-ignore *),
+html.a11y-contrast-dark td:not(.a11y-ignore *),
+html.a11y-contrast-dark li:not(.a11y-ignore *),
+html.a11y-contrast-dark small:not(.a11y-ignore *),
+html.a11y-contrast-dark code:not(.a11y-ignore *),
+html.a11y-contrast-dark strong:not(.a11y-ignore *),
+html.a11y-contrast-dark b:not(.a11y-ignore *),
+html.a11y-contrast-dark em:not(.a11y-ignore *),
+html.a11y-contrast-dark i:not(.a11y-ignore *) {
+  color: #FFFF00 !important;
+}
+
+/* Links in Bright Cyan with clear underline */
+html.a11y-contrast-dark a:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-contrast-dark a:not(.a11y-ignore) *:not(.a11y-ignore *) {
+  color: #00FFFF !important;
+  text-decoration: underline !important;
+  text-decoration-color: #00FFFF !important;
+}
+
+/* Form Inputs, Textareas, Selects & Options */
+html.a11y-contrast-dark input:not(.a11y-ignore *),
+html.a11y-contrast-dark textarea:not(.a11y-ignore *),
+html.a11y-contrast-dark select:not(.a11y-ignore *),
+html.a11y-contrast-dark option:not(.a11y-ignore *) {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+html.a11y-contrast-dark input::placeholder,
+html.a11y-contrast-dark textarea::placeholder {
+  color: #FFFF00 !important;
+  opacity: 0.8 !important;
+}
+
+/* Buttons in Dark Contrast */
+html.a11y-contrast-dark button:not(.a11y-ignore):not(.a11y-ignore *) {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+html.a11y-contrast-dark button:hover:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-contrast-dark button:active:not(.a11y-ignore):not(.a11y-ignore *) {
+  background-color: #FFFF00 !important;
+  color: #000000 !important;
+  border-color: #FFFF00 !important;
+}
+
+html.a11y-contrast-dark button:hover:not(.a11y-ignore) *,
+html.a11y-contrast-dark button:active:not(.a11y-ignore) * {
+  color: #000000 !important;
+}
+
+/* Icons & SVGs */
+html.a11y-contrast-dark svg:not(.a11y-ignore):not(.a11y-ignore *) {
+  color: #FFFF00 !important;
+}
+html.a11y-contrast-dark svg:not(.a11y-ignore):not(.a11y-ignore *) path,
+html.a11y-contrast-dark svg:not(.a11y-ignore):not(.a11y-ignore *) circle,
+html.a11y-contrast-dark svg:not(.a11y-ignore):not(.a11y-ignore *) rect,
+html.a11y-contrast-dark svg:not(.a11y-ignore):not(.a11y-ignore *) polygon,
+html.a11y-contrast-dark svg:not(.a11y-ignore):not(.a11y-ignore *) line,
+html.a11y-contrast-dark svg:not(.a11y-ignore):not(.a11y-ignore *) polyline {
+  stroke: #FFFF00 !important;
+}
+
+/* Modal Backdrops & Overlays */
+html.a11y-contrast-dark .fixed.inset-0:not(.a11y-ignore) {
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================================
+   2. LIGHT HIGH CONTRAST (ניגודיות בהירה - לבן נקי / שחור / כחול נגיש)
+   ============================================================ */
+html.a11y-contrast-light,
+html.a11y-contrast-light body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html.a11y-contrast-light body,
+html.a11y-contrast-light main,
+html.a11y-contrast-light section,
+html.a11y-contrast-light header,
+html.a11y-contrast-light footer,
+html.a11y-contrast-light nav,
+html.a11y-contrast-light aside,
+html.a11y-contrast-light article,
+html.a11y-contrast-light div:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-contrast-light form:not(.a11y-ignore *),
+html.a11y-contrast-light dialog,
+html.a11y-contrast-light table,
+html.a11y-contrast-light thead,
+html.a11y-contrast-light tbody,
+html.a11y-contrast-light tr,
+html.a11y-contrast-light th,
+html.a11y-contrast-light td,
+html.a11y-contrast-light ul,
+html.a11y-contrast-light ol,
+html.a11y-contrast-light li:not(.a11y-ignore *) {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.a11y-contrast-light *:not(.a11y-ignore):not(.a11y-ignore *) {
+  border-color: #000000 !important;
+  outline-color: #000000 !important;
+}
+
+/* Headings in Deep Accessible Navy Blue */
+html.a11y-contrast-light h1:not(.a11y-ignore *),
+html.a11y-contrast-light h2:not(.a11y-ignore *),
+html.a11y-contrast-light h3:not(.a11y-ignore *),
+html.a11y-contrast-light h4:not(.a11y-ignore *),
+html.a11y-contrast-light h5:not(.a11y-ignore *),
+html.a11y-contrast-light h6:not(.a11y-ignore *),
+html.a11y-contrast-light legend:not(.a11y-ignore *),
+html.a11y-contrast-light th:not(.a11y-ignore *) {
+  color: #000080 !important;
+}
+
+/* Text in Pure Black */
+html.a11y-contrast-light p:not(.a11y-ignore *),
+html.a11y-contrast-light span:not(.a11y-ignore *),
+html.a11y-contrast-light label:not(.a11y-ignore *),
+html.a11y-contrast-light td:not(.a11y-ignore *),
+html.a11y-contrast-light li:not(.a11y-ignore *),
+html.a11y-contrast-light small:not(.a11y-ignore *),
+html.a11y-contrast-light strong:not(.a11y-ignore *),
+html.a11y-contrast-light b:not(.a11y-ignore *) {
+  color: #000000 !important;
+}
+
+/* Links in Accessible Blue with Underline */
+html.a11y-contrast-light a:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-contrast-light a:not(.a11y-ignore) *:not(.a11y-ignore *) {
+  color: #0000EE !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+}
+
+/* Form Inputs, Textareas, Selects & Buttons */
+html.a11y-contrast-light input:not(.a11y-ignore *),
+html.a11y-contrast-light textarea:not(.a11y-ignore *),
+html.a11y-contrast-light select:not(.a11y-ignore *),
+html.a11y-contrast-light button:not(.a11y-ignore):not(.a11y-ignore *) {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+html.a11y-contrast-light button:hover:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-contrast-light button:active:not(.a11y-ignore):not(.a11y-ignore *) {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.a11y-contrast-light button:hover:not(.a11y-ignore) *,
+html.a11y-contrast-light button:active:not(.a11y-ignore) * {
+  color: #FFFFFF !important;
+}
+
+/* SVGs in pure black */
+html.a11y-contrast-light svg:not(.a11y-ignore):not(.a11y-ignore *) {
+  color: #000000 !important;
+}
+html.a11y-contrast-light svg:not(.a11y-ignore):not(.a11y-ignore *) path,
+html.a11y-contrast-light svg:not(.a11y-ignore):not(.a11y-ignore *) circle,
+html.a11y-contrast-light svg:not(.a11y-ignore):not(.a11y-ignore *) rect {
+  stroke: #000000 !important;
+}
+
+/* ============================================================
+   3. INVERT CONTRAST & GRAYSCALE
+   ============================================================ */
+html.a11y-contrast-invert,
+html.a11y-invert {
+  filter: invert(100%) hue-rotate(180deg) !important;
+}
+html.a11y-contrast-invert img,
+html.a11y-contrast-invert video,
+html.a11y-contrast-invert .a11y-ignore,
+html.a11y-invert img,
+html.a11y-invert video,
+html.a11y-invert .a11y-ignore {
+  filter: invert(100%) hue-rotate(180deg) !important;
+}
+
+html.a11y-contrast-grayscale,
+html.a11y-grayscale {
+  filter: grayscale(100%) contrast(115%) !important;
+}
+
+/* ============================================================
+   4. READABLE FONT (DYSLEXIA FRIENDLY)
+   ============================================================ */
+html.a11y-readable-font *:not(.a11y-ignore):not(.a11y-ignore *) {
+  font-family: Arial, Helvetica, "Segoe UI", Roboto, system-ui, sans-serif !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* ============================================================
+   6. WORD SPACING LEVELS (1 to 4)
+   ============================================================ */
+html.a11y-word-1 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.15em !important; }
+html.a11y-word-2 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.30em !important; }
+html.a11y-word-3 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.45em !important; }
+html.a11y-word-4 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.60em !important; }
+
+/* ============================================================
+   7. LINE HEIGHT LEVELS (1 to 4)
+   ============================================================ */
+html.a11y-line-1 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 1.8 !important; }
+html.a11y-line-2 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 2.0 !important; }
+html.a11y-line-3 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 2.2 !important; }
+html.a11y-line-4 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 2.5 !important; }
+
+/* ============================================================
+   8. LETTER SPACING LEVELS (1 to 3)
+   ============================================================ */
+html.a11y-letter-1 *:not(.a11y-ignore):not(.a11y-ignore *) { letter-spacing: 0.05em !important; }
+html.a11y-letter-2 *:not(.a11y-ignore):not(.a11y-ignore *) { letter-spacing: 0.10em !important; }
+html.a11y-letter-3 *:not(.a11y-ignore):not(.a11y-ignore *) { letter-spacing: 0.15em !important; }
+
+/* ============================================================
+   9. CUSTOM COLOR HUES (BACKGROUNDS, HEADINGS & TEXT)
+   ============================================================ */
+html.a11y-has-custom-bg,
+html.a11y-has-custom-bg body,
+html.a11y-has-custom-bg main,
+html.a11y-has-custom-bg section,
+html.a11y-has-custom-bg header,
+html.a11y-has-custom-bg footer,
+html.a11y-has-custom-bg nav,
+html.a11y-has-custom-bg article,
+html.a11y-has-custom-bg aside,
+html.a11y-has-custom-bg form,
+html.a11y-has-custom-bg div:not(.a11y-ignore):not(.a11y-ignore *):not(#a11y-trigger-btn):not(#a11y-trigger-btn *) {
+  background-color: var(--a11y-custom-bg) !important;
+  background-image: none !important;
+}
+
+html.a11y-has-custom-heading h1:not(.a11y-ignore *),
+html.a11y-has-custom-heading h2:not(.a11y-ignore *),
+html.a11y-has-custom-heading h3:not(.a11y-ignore *),
+html.a11y-has-custom-heading h4:not(.a11y-ignore *),
+html.a11y-has-custom-heading h5:not(.a11y-ignore *),
+html.a11y-has-custom-heading h6:not(.a11y-ignore *),
+html.a11y-has-custom-heading [role="heading"]:not(.a11y-ignore *),
+html.a11y-has-custom-heading legend:not(.a11y-ignore *),
+html.a11y-has-custom-heading .font-serif:not(.a11y-ignore *),
+html.a11y-has-custom-heading .font-black:not(.a11y-ignore *),
+html.a11y-has-custom-heading .text-gold:not(.a11y-ignore *),
+html.a11y-has-custom-heading .text-amber-400:not(.a11y-ignore *),
+html.a11y-has-custom-heading .text-yellow-400:not(.a11y-ignore *) {
+  color: var(--a11y-custom-heading) !important;
+  -webkit-text-fill-color: var(--a11y-custom-heading) !important;
+  background-image: none !important;
+}
+
+html.a11y-has-custom-text p:not(.a11y-ignore *),
+html.a11y-has-custom-text span:not(.a11y-ignore *):not([class*="bg-"]):not(button *),
+html.a11y-has-custom-text label:not(.a11y-ignore *),
+html.a11y-has-custom-text li:not(.a11y-ignore *),
+html.a11y-has-custom-text td:not(.a11y-ignore *),
+html.a11y-has-custom-text th:not(.a11y-ignore *),
+html.a11y-has-custom-text small:not(.a11y-ignore *),
+html.a11y-has-custom-text strong:not(.a11y-ignore *),
+html.a11y-has-custom-text b:not(.a11y-ignore *),
+html.a11y-has-custom-text i:not(.a11y-ignore *),
+html.a11y-has-custom-text a:not(.a11y-ignore):not(.a11y-ignore *) {
+  color: var(--a11y-custom-text) !important;
+  -webkit-text-fill-color: var(--a11y-custom-text) !important;
+}
+
+/* ============================================================
+   10. HIGHLIGHT LINKS & HEADINGS
+   ============================================================ */
+html.a11y-highlight-links a:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-highlight-links [role="link"]:not(.a11y-ignore):not(.a11y-ignore *) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 4px !important;
+  background-color: #FEF08A !important;
+  color: #000000 !important;
+  padding: 0 4px !important;
+  border-radius: 4px !important;
+  border: 1px solid #CA8A04 !important;
+}
+
+html.a11y-highlight-headings h1:not(.a11y-ignore *),
+html.a11y-highlight-headings h2:not(.a11y-ignore *),
+html.a11y-highlight-headings h3:not(.a11y-ignore *),
+html.a11y-highlight-headings h4:not(.a11y-ignore *),
+html.a11y-highlight-headings h5:not(.a11y-ignore *),
+html.a11y-highlight-headings h6:not(.a11y-ignore *) {
+  outline: 3px solid #085B7A !important;
+  outline-offset: 4px !important;
+  background-color: rgba(8, 91, 122, 0.2) !important;
+  border-radius: 6px !important;
+  padding: 2px 6px !important;
+}
+
+/* Image Alt Overlay Tooltips */
+html.a11y-image-alt-tooltips img {
+  outline: 3px dashed #085B7A !important;
+  outline-offset: 2px !important;
+}
+
+/* ============================================================
+   11. MOTION, ZOOM & BIG CURSOR
+   ============================================================ */
+html.a11y-screen-zoom {
+  zoom: 1.15;
+}
+
+body.a11y-cursor-black,
+body.a11y-cursor-black *,
+body.a11y-big-cursor,
+body.a11y-big-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='%23000000' stroke='%23FFFFFF' stroke-width='1.5'%3E%3Cpath d='M3 3l7 18 3-7 7-3L3 3z'/%3E%3C/svg%3E"), auto !important;
+}
+
+body.a11y-cursor-white,
+body.a11y-cursor-white * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='%23FFFFFF' stroke='%23000000' stroke-width='1.5'%3E%3Cpath d='M3 3l7 18 3-7 7-3L3 3z'/%3E%3C/svg%3E"), auto !important;
+}
+
+html.a11y-stop-animations *,
+html.a11y-stop-animations *::before,
+html.a11y-stop-animations *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-keyboard-nav *:focus-visible {
+  outline: 4px solid #0088cc !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 16px rgba(0, 136, 204, 0.8) !important;
+}
+
+
+/* ============================================================
+   UNIVERSAL ACCESSIBILITY SYSTEM (ANY WEBSITE)
+   HOST-PAGE RULES: everything in this file deliberately restyles the host page (contrast, font
+   scaling, filters). The widget's own chrome lives in accessibility.base.css. Keep this file LAST
+   in the import order — its !important rules must outrank the widget utilities by source order.
+   ============================================================ */
+
+/* 1. DARK HIGH CONTRAST */
+html.a11y-contrast-dark {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+}
+
+html.a11y-contrast-dark body,
+html.a11y-contrast-dark main,
+html.a11y-contrast-dark section,
+html.a11y-contrast-dark header,
+html.a11y-contrast-dark footer,
+html.a11y-contrast-dark nav,
+html.a11y-contrast-dark article,
+html.a11y-contrast-dark aside,
+html.a11y-contrast-dark div:not(.a11y-ignore):not(.a11y-ignore *):not(#a11y-trigger-btn):not(#a11y-trigger-btn *) {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border-color: #555555 !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.a11y-contrast-dark svg:not(.a11y-ignore *) {
+  stroke: #00FFFF !important;
+  fill: currentColor !important;
+}
+
+html.a11y-contrast-dark h1:not(.a11y-ignore *),
+html.a11y-contrast-dark h2:not(.a11y-ignore *),
+html.a11y-contrast-dark h3:not(.a11y-ignore *),
+html.a11y-contrast-dark h4:not(.a11y-ignore *),
+html.a11y-contrast-dark h5:not(.a11y-ignore *),
+html.a11y-contrast-dark h6:not(.a11y-ignore *),
+html.a11y-contrast-dark legend:not(.a11y-ignore *) {
+  color: #00FFFF !important;
+  -webkit-text-fill-color: #00FFFF !important;
+  background-image: none !important;
+}
+
+html.a11y-contrast-dark p:not(.a11y-ignore *),
+html.a11y-contrast-dark span:not(.a11y-ignore *):not([class*="bg-"]):not(button *),
+html.a11y-contrast-dark label:not(.a11y-ignore *),
+html.a11y-contrast-dark td:not(.a11y-ignore *),
+html.a11y-contrast-dark th:not(.a11y-ignore *),
+html.a11y-contrast-dark li:not(.a11y-ignore *),
+html.a11y-contrast-dark small:not(.a11y-ignore *),
+html.a11y-contrast-dark strong:not(.a11y-ignore *),
+html.a11y-contrast-dark b:not(.a11y-ignore *),
+html.a11y-contrast-dark i:not(.a11y-ignore *) {
+  color: #FFFF00 !important;
+  -webkit-text-fill-color: #FFFF00 !important;
+}
+
+html.a11y-contrast-dark a:not(.a11y-ignore):not(.a11y-ignore *) {
+  color: #00FFFF !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+}
+
+html.a11y-contrast-dark input:not(.a11y-ignore *),
+html.a11y-contrast-dark textarea:not(.a11y-ignore *),
+html.a11y-contrast-dark select:not(.a11y-ignore *),
+html.a11y-contrast-dark button:not(.a11y-ignore):not(.a11y-ignore *) {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+  border-radius: 8px !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 2. LIGHT HIGH CONTRAST */
+html.a11y-contrast-light {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html.a11y-contrast-light body,
+html.a11y-contrast-light main,
+html.a11y-contrast-light section,
+html.a11y-contrast-light header,
+html.a11y-contrast-light footer,
+html.a11y-contrast-light nav,
+html.a11y-contrast-light article,
+html.a11y-contrast-light aside,
+html.a11y-contrast-light div:not(.a11y-ignore):not(.a11y-ignore *):not(#a11y-trigger-btn):not(#a11y-trigger-btn *) {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.a11y-contrast-light svg:not(.a11y-ignore *) {
+  stroke: #000080 !important;
+  fill: currentColor !important;
+}
+
+html.a11y-contrast-light h1:not(.a11y-ignore *),
+html.a11y-contrast-light h2:not(.a11y-ignore *),
+html.a11y-contrast-light h3:not(.a11y-ignore *),
+html.a11y-contrast-light h4:not(.a11y-ignore *),
+html.a11y-contrast-light h5:not(.a11y-ignore *),
+html.a11y-contrast-light h6:not(.a11y-ignore *),
+html.a11y-contrast-light legend:not(.a11y-ignore *) {
+  color: #000080 !important;
+  -webkit-text-fill-color: #000080 !important;
+  background-image: none !important;
+}
+
+html.a11y-contrast-light p:not(.a11y-ignore *),
+html.a11y-contrast-light span:not(.a11y-ignore *):not([class*="bg-"]):not(button *),
+html.a11y-contrast-light label:not(.a11y-ignore *),
+html.a11y-contrast-light td:not(.a11y-ignore *),
+html.a11y-contrast-light th:not(.a11y-ignore *),
+html.a11y-contrast-light li:not(.a11y-ignore *),
+html.a11y-contrast-light small:not(.a11y-ignore *),
+html.a11y-contrast-light strong:not(.a11y-ignore *),
+html.a11y-contrast-light b:not(.a11y-ignore *) {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html.a11y-contrast-light a:not(.a11y-ignore):not(.a11y-ignore *) {
+  color: #0000EE !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+}
+
+html.a11y-contrast-light input:not(.a11y-ignore *),
+html.a11y-contrast-light textarea:not(.a11y-ignore *),
+html.a11y-contrast-light select:not(.a11y-ignore *),
+html.a11y-contrast-light button:not(.a11y-ignore):not(.a11y-ignore *) {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 8px !important;
+  background-image: none !important;
+}
+
+/* 3. INVERT COLORS & MONOCHROME */
+html.a11y-contrast-invert,
+html.a11y-invert {
+  filter: invert(100%) hue-rotate(180deg) !important;
+}
+
+html.a11y-contrast-invert img,
+html.a11y-contrast-invert video,
+html.a11y-contrast-invert .a11y-ignore,
+html.a11y-invert img,
+html.a11y-invert video,
+html.a11y-invert .a11y-ignore {
+  filter: invert(100%) hue-rotate(180deg) !important;
+}
+
+html.a11y-contrast-grayscale,
+html.a11y-grayscale {
+  filter: grayscale(100%) contrast(115%) !important;
+}
+
+/* 4. READABLE DYSLEXIA-FRIENDLY FONT */
+html.a11y-readable-font *:not(.a11y-ignore):not(.a11y-ignore *) {
+  font-family: Arial, Helvetica, "Segoe UI", Roboto, system-ui, sans-serif !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* 5. FONT SCALING LEVELS (1 to 5)
+   Scale the ROOT only. A percentage on `*` compounds at every nesting level
+   (measured: 110% became 161% five levels deep, 150% became 1709% six deep).
+   --a11y-base-font is the host's own html font-size, captured by useAccessibility
+   before any level is applied, so a host that sets html{font-size:62.5%} keeps its base.
+   Limitation: text sized in fixed px does not scale (documented in the guide). */
+html.a11y-font-1 { font-size: calc(var(--a11y-base-font, 16px) * 1.1) !important; }
+html.a11y-font-2 { font-size: calc(var(--a11y-base-font, 16px) * 1.2) !important; }
+html.a11y-font-3 { font-size: calc(var(--a11y-base-font, 16px) * 1.3) !important; }
+html.a11y-font-4 { font-size: calc(var(--a11y-base-font, 16px) * 1.4) !important; }
+html.a11y-font-5 { font-size: calc(var(--a11y-base-font, 16px) * 1.5) !important; }
+
+/* 6. WORD SPACING LEVELS (1 to 4) */
+html.a11y-word-1 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.15em !important; }
+html.a11y-word-2 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.30em !important; }
+html.a11y-word-3 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.45em !important; }
+html.a11y-word-4 *:not(.a11y-ignore):not(.a11y-ignore *) { word-spacing: 0.60em !important; }
+
+/* 7. LINE HEIGHT LEVELS (1 to 4) */
+html.a11y-line-1 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 1.8 !important; }
+html.a11y-line-2 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 2.0 !important; }
+html.a11y-line-3 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 2.2 !important; }
+html.a11y-line-4 *:not(.a11y-ignore):not(.a11y-ignore *) { line-height: 2.5 !important; }
+
+/* 8. LETTER SPACING LEVELS (1 to 3) */
+html.a11y-letter-1 *:not(.a11y-ignore):not(.a11y-ignore *) { letter-spacing: 0.05em !important; }
+html.a11y-letter-2 *:not(.a11y-ignore):not(.a11y-ignore *) { letter-spacing: 0.10em !important; }
+html.a11y-letter-3 *:not(.a11y-ignore):not(.a11y-ignore *) { letter-spacing: 0.15em !important; }
+
+/* 9. CUSTOM COLOR HUES */
+html.a11y-has-custom-bg,
+html.a11y-has-custom-bg body,
+html.a11y-has-custom-bg main,
+html.a11y-has-custom-bg section,
+html.a11y-has-custom-bg header,
+html.a11y-has-custom-bg footer,
+html.a11y-has-custom-bg nav,
+html.a11y-has-custom-bg article,
+html.a11y-has-custom-bg aside,
+html.a11y-has-custom-bg form,
+html.a11y-has-custom-bg div:not(.a11y-ignore):not(.a11y-ignore *):not(#a11y-trigger-btn):not(#a11y-trigger-btn *) {
+  background-color: var(--a11y-custom-bg) !important;
+  background-image: none !important;
+}
+
+html.a11y-has-custom-heading h1:not(.a11y-ignore *),
+html.a11y-has-custom-heading h2:not(.a11y-ignore *),
+html.a11y-has-custom-heading h3:not(.a11y-ignore *),
+html.a11y-has-custom-heading h4:not(.a11y-ignore *),
+html.a11y-has-custom-heading h5:not(.a11y-ignore *),
+html.a11y-has-custom-heading h6:not(.a11y-ignore *),
+html.a11y-has-custom-heading [role="heading"]:not(.a11y-ignore *),
+html.a11y-has-custom-heading legend:not(.a11y-ignore *),
+html.a11y-has-custom-heading .font-serif:not(.a11y-ignore *),
+html.a11y-has-custom-heading .font-black:not(.a11y-ignore *),
+html.a11y-has-custom-heading .text-gold:not(.a11y-ignore *),
+html.a11y-has-custom-heading .text-amber-400:not(.a11y-ignore *),
+html.a11y-has-custom-heading .text-yellow-400:not(.a11y-ignore *) {
+  color: var(--a11y-custom-heading) !important;
+  -webkit-text-fill-color: var(--a11y-custom-heading) !important;
+  background-image: none !important;
+}
+
+html.a11y-has-custom-text p:not(.a11y-ignore *),
+html.a11y-has-custom-text span:not(.a11y-ignore *):not([class*="bg-"]):not(button *),
+html.a11y-has-custom-text label:not(.a11y-ignore *),
+html.a11y-has-custom-text li:not(.a11y-ignore *),
+html.a11y-has-custom-text td:not(.a11y-ignore *),
+html.a11y-has-custom-text th:not(.a11y-ignore *),
+html.a11y-has-custom-text small:not(.a11y-ignore *),
+html.a11y-has-custom-text strong:not(.a11y-ignore *),
+html.a11y-has-custom-text b:not(.a11y-ignore *),
+html.a11y-has-custom-text i:not(.a11y-ignore *),
+html.a11y-has-custom-text a:not(.a11y-ignore):not(.a11y-ignore *) {
+  color: var(--a11y-custom-text) !important;
+  -webkit-text-fill-color: var(--a11y-custom-text) !important;
+}
+
+/* 10. HIGHLIGHT LINKS & HEADINGS */
+html.a11y-highlight-links a:not(.a11y-ignore):not(.a11y-ignore *),
+html.a11y-highlight-links [role="link"]:not(.a11y-ignore):not(.a11y-ignore *) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 4px !important;
+  background-color: #FEF08A !important;
+  color: #000000 !important;
+  padding: 0 4px !important;
+  border-radius: 4px !important;
+  border: 1px solid #CA8A04 !important;
+}
+
+html.a11y-highlight-headings h1:not(.a11y-ignore *),
+html.a11y-highlight-headings h2:not(.a11y-ignore *),
+html.a11y-highlight-headings h3:not(.a11y-ignore *),
+html.a11y-highlight-headings h4:not(.a11y-ignore *),
+html.a11y-highlight-headings h5:not(.a11y-ignore *),
+html.a11y-highlight-headings h6:not(.a11y-ignore *) {
+  outline: 3px solid #085B7A !important;
+  outline-offset: 4px !important;
+  background-color: rgba(8, 91, 122, 0.2) !important;
+  border-radius: 6px !important;
+  padding: 2px 6px !important;
+}
+
+/* 11. IMAGE ALT OUTLINE */
+html.a11y-image-alt-tooltips img {
+  outline: 3px dashed #085B7A !important;
+  outline-offset: 2px !important;
+}
+
+/* 12. SCREEN ZOOM */
+html.a11y-screen-zoom {
+  zoom: 1.15;
+}
+
+/* 13. LARGE CURSORS */
+body.a11y-cursor-black,
+body.a11y-cursor-black *,
+body.a11y-big-cursor,
+body.a11y-big-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='%23000000' stroke='%23FFFFFF' stroke-width='1.5'%3E%3Cpath d='M3 3l7 18 3-7 7-3L3 3z'/%3E%3C/svg%3E"), auto !important;
+}
+
+body.a11y-cursor-white,
+body.a11y-cursor-white * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='%23FFFFFF' stroke='%23000000' stroke-width='1.5'%3E%3Cpath d='M3 3l7 18 3-7 7-3L3 3z'/%3E%3C/svg%3E"), auto !important;
+}
+
+/* 14. STOP ANIMATIONS */
+html.a11y-stop-animations *,
+html.a11y-stop-animations *::before,
+html.a11y-stop-animations *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* 15. KEYBOARD NAVIGATION FOCUS RINGS */
+html.a11y-keyboard-nav *:focus-visible {
+  outline: 4px solid #0088cc !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 16px rgba(0, 136, 204, 0.8) !important;
+}

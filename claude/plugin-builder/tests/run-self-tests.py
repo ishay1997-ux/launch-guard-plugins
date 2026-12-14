@@ -76,7 +76,7 @@ def run_suite(root: str) -> dict:
             sec_details.append(f"False block on {payload}: rc={pr.returncode} out={pr.stdout!r} err={pr.stderr!r}")
     add("PB-03-SECRET-HOOK-CROSS-PLATFORM", sec_ok, "All POSIX+Windows secrets blocked and templates allowed" if sec_ok else "; ".join(sec_details))
 
-    ph1 = subprocess.run(["bash", hygiene_sh], input=json.dumps({"tool_input": {"TargetFile": r"C:\repo\skills\run\SKILL.md"}}), text=True, capture_output=True)
+    ph1 = subprocess.run(["bash", hygiene_sh], input=json.dumps({"tool_input": {"TargetFile": r"C:\repo\skills\audit\SKILL.md"}}), text=True, capture_output=True)
     ph2 = subprocess.run(["bash", hygiene_sh], input=json.dumps({"tool_input": {"file_path": "src/index.ts"}}), text=True, capture_output=True)
     ok4 = (ph1.returncode == 0 and "HYGIENE" in ph1.stderr and ph1.stdout.strip() == "" and ph2.stderr.strip() == "")
     add("PB-04-HYGIENE-HOOK", ok4, "Triggers on plugin definition paths (stderr only), silent on app code")

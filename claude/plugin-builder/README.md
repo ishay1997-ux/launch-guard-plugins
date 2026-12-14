@@ -3,7 +3,7 @@
 פלאגין ייעודי ל-**Claude Code** לבנייה, שדרוג, ביקורת ואימות של פלאגינים מרובי-סוכנים (עבור Claude Code, Google Antigravity, Gemini CLI וחבילות ידע ל-NotebookLM), שנבנה במלואו לפי שלבי העבודה של עצמו (`v4.0`).
 
 ## מה חדש ב-v4.0
-* **תיקון כפילות שמות:** הפקודה היא `/plugin-builder:run` (`skills/run/SKILL.md`) ולא `/plugin-builder:plugin-builder`.
+* **פקודות סלאש לפי פעולה:** `/plugin-builder:build`, `/plugin-builder:audit`, `/plugin-builder:scaffold`, `/plugin-builder:package` (בלי שמות כפולים או `:run` גנרי).
 * **Research Hard Gate:** אימות קיום `.plugin-builder/research-brief.md` + `research-findings.json` (כולל URL ותאריך) לפני `design`/`build` (עם אפשרות עקיפה מפורשת `--skip-research`).
 * **אבטחת Hooks תקנית ל-Claude Code:** חסימת `.env*` (למעט `.env.example`/`.sample`/`.template`), `secrets/**`, מפתחות ודאמפים באמצעות `exit 2` + `stderr`, לצד `disallowedTools` קשיח בסוכני Read-Only.
 * **סקריפטים דטרמיניסטיים (Python stdlib בלבד):** `verify-plugin-bundle.py`, `scaffold-plugin.py`, `package-knowledge-pack.py` ו-`merge-builder-artifacts.py`.
@@ -18,4 +18,4 @@ python3 tests/run-self-tests.py --root . --json
 claude plugin validate .
 claude --plugin-dir .
 ```
-בתוך Claude Code הפעל `/plugin-builder:run full` או `/plugin-builder:run help`.
+בתוך Claude Code הפעל `/plugin-builder:build` (או `:audit`, `:scaffold`, `:package`).

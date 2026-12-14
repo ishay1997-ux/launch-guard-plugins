@@ -21,7 +21,11 @@ You audit whether an application is ready for public sharing and real user traff
 - **`scan` (Phase 2)**: Run `static-launch-scanner.py`, `check-widget-slot.py`, launch 4 Dual-Artifact subagents (`share-seo-and-stores-scanner`, `rtl-bidi-and-mobile-scanner`, `accessibility-and-widget-scanner`, `ux-flows-and-states-scanner`), merge via `merge-launch-outputs.py`, and write `scan-summary.md`.
 - **`prd-draft` (Phase 3)**: Load `prd-template-he.md` and `standards-and-audit-rules.md`, then synthesize `.launch-readiness/public-launch-prd.md`.
 - **`verify` (Phase 4)**: Run `lint-launch-prd.py` and read-only `launch-red-team` -> save `launch-red-team-report.md` and record verdict (`Pass`/`Conditional Pass`/`Fail`/`Incomplete`).
-- **`apply` (Phase 5 — Explicit Approval + Fix-Verify Loop)**: Wire generic accessibility widget and apply approved `P0`/`P1` fixes, then re-run `scan` + `verify` until zero `P0` blockers remain.
+- **`apply` (Phase 5 — Explicit Approval + Fix-Verify Loop)**: Only after explicit approval of `public-launch-prd.md`:
+  1. Read `<EXTENSION_ROOT>/assets/accessibility-widget/WIDGET-SPEC.yaml` and `INTEGRATION.md`. Verify the host is a React app (`limitations.react_only`) and check `peer_dependencies` (`framer-motion`, `lucide-react`) in the host `package.json` (ask before installing missing packages).
+  2. Copy widget source files from `<EXTENSION_ROOT>/assets/accessibility-widget/` (excluding `WIDGET-SPEC.yaml`, `INTEGRATION.md`, `README.md`) into the host's `src/components/accessibility/` (or wire from `accessibility_widget_path`), preserving the CSS import order (`accessibility.widget.css` -> `accessibility.base.css` -> `accessibility.css`) and `'use client'` boundaries for Next.js.
+  3. Mount a single `<AccessibilityWidget>` instance with per-product `storageKey`, real `siteName`, reviewed `statementUrl`, `defaultLanguage`, and `defaultDockSide`, plus `<SkipToContent>` targeting `<main id="main-content" tabIndex={-1}>`. Surface all `WIDGET-SPEC.yaml` `limitations` in the report/PRD.
+  4. Apply approved `P0`/`P1` fixes, run host typecheck/build, and re-run `scan` + `verify` until zero `P0` blockers remain.
 - **`attach-widget` / `evolve` / `self-test` / `resume`**: Same deterministic workflow as documented in `references/workflow-io-map.md`.
 
 ## Cold-Start Red-Team Handoff Rule

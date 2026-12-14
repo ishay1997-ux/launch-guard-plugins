@@ -1,20 +1,32 @@
 # Generic Accessibility Widget Slot Contract (public-launch-readiness v2.0)
-# When you ask Claude/Antigravity to attach your generic accessibility widget to this plugin,
-# it places your files in this folder (`assets/accessibility-widget/`) and updates this file.
+# Bundled React accessibility preferences widget (tested on React 19.2.8).
 
-slot_status: "empty" # "empty" | "ready"
-widget_name: ""
-version: ""
+slot_status: "ready" # "empty" | "ready"
+widget_name: "AccessibilityWidget"
+version: "1.0.0"
 framework: "react-ts" # react-ts | react-js | vanilla-js | web-component | vue | svelte
-entry_files: []       # e.g., ["AccessibilityWidget.tsx", "accessibility-widget.css"]
-peer_dependencies: [] # e.g., ["lucide-react"] or []
+entry_files: ["index.ts", "AccessibilityWidget.tsx", "SkipToContent.tsx", "accessibility.widget.css", "accessibility.base.css", "accessibility.css"]
+peer_dependencies: ["react", "react-dom", "framer-motion", "lucide-react"]
 
 integration_contract:
   mount_location: "root_layout" # root_layout | app_shell | index_html
-  required_props: []            # e.g., ["statementUrl", "language"]
+  required_props: ["siteName", "statementUrl", "storageKey", "defaultLanguage", "defaultDockSide"]
   default_statement_route: "/accessibility"
   rtl_aware: true
   recommended_z_index: 9999
+  single_instance_only: true
+  css_import_order: ["accessibility.widget.css", "accessibility.base.css", "accessibility.css"]
+
+limitations:
+  react_only: true
+  tested_react_version: "19.2.8"
+  nextjs_ssr_requires_host_verification: true
+  fixed_px_text_does_not_scale: true
+  stops_css_animations_only: true
+  fixed_light_turquoise_menu_theme: true
+  web_speech_browser_dependent_no_mobile_audio_verified: true
+  virtual_keyboard_excludes_number_and_contenteditable: true
+  skip_link_language_prop_manual_sync: true
 
 guardrails:
   must_not_obscure_focus_wcag_2_4_11: true

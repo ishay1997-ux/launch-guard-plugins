@@ -13,4 +13,4 @@ python3 tests/run-self-tests.py --root . --json
 claude plugin validate .
 claude --plugin-dir .
 ```
-לאחר הטעינה הפעל `/delivery-tree-orchestrator:run full` (או `help` / `ingest`).
+לאחר הטעינה הפעל `/delivery-tree-orchestrator:ingest` ואחריו `:plan`, `:build`, `:review`, `:retro`.

@@ -9,7 +9,7 @@
 ## 1. Claude Code Plugins
 - **Manifest:** `.claude-plugin/plugin.json` ONLY inside `.claude-plugin/` (`name` required; bump `version` on every release because plugins are cached).
 - **Root Directories:** Place `skills/`, `agents/`, `hooks/`, `scripts/`, `templates/`, and `tests/` at the plugin root (NOT inside `.claude-plugin/`).
-- **Avoid Double Namespaces:** Name the skill `skills/run/SKILL.md` (invoked as `/<plugin-name>:run`) instead of repeating the plugin name (`/<plugin>:<plugin>`).
+- **Avoid Double Namespaces & Generic `/run`:** Name each skill after its action (`skills/audit/SKILL.md`, `skills/scan/SKILL.md`, `skills/verify/SKILL.md`, `skills/apply/SKILL.md` -> `/<plugin>:audit`, `/<plugin>:scan`, etc.) instead of repeating the plugin name (`/<plugin>:<plugin>`) or hiding everything behind a single generic `/<plugin>:<action>`. Use `disable-model-invocation: true` on mutating actions (`apply`, `build`, `scaffold`). Put shared plugin reference docs in `references/` at the plugin root.
 - **Environment Variables:**
   - `${CLAUDE_PLUGIN_ROOT}`: read-only plugin install path (changes across updates — never write mutable state here).
   - `${CLAUDE_PROJECT_DIR}`: user project root.

@@ -18,4 +18,4 @@ python3 tests/run-self-tests.py --root . --json
 claude plugin validate .
 claude --plugin-dir .
 ```
-לאחר הטעינה הפעל `/engineering-release-qa:run full` (או `help`).
+לאחר הטעינה הפעל `/engineering-release-qa:audit` (או `:scan`, `:verify`, `:apply`).

@@ -134,7 +134,7 @@ def run_tests(root: str) -> dict:
 
     # RQ-08: Verify bot protection & security standards reference is present and complete
     ref_candidates = [
-        os.path.join(root, "skills", "run", "references", "security-bot-and-qa-standards.md"),
+        os.path.join(root, "references", "security-bot-and-qa-standards.md"),
         os.path.join(root, ".agents", "skills", "engineering-release-qa", "references", "security-bot-and-qa-standards.md"),
     ]
     ref_txt = ""

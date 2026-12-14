@@ -24,8 +24,9 @@ def strip_frontmatter(text: str) -> str:
 
 
 def sanitize_filename(rel: str) -> str:
-    # Strip verbose runtime directory prefixes so NotebookLM source names stay clean & readable
-    cleaned = re.sub(r"^(\.agents/skills/[^/]+/|skills/[^/]+/)", "", rel)
+    # Strip verbose runtime wrapper prefixes while keeping distinct action skill names (e.g., audit__SKILL.md)
+    cleaned = re.sub(r"^(\.agents/skills/[^/]+/|skills/(?=[^/]+/references/))", "", rel)
+    cleaned = re.sub(r"^skills/", "", cleaned)
     base = cleaned.replace("/", "__").replace("\\", "__")
     base = re.sub(r"[^A-Za-z0-9_\-.\u0590-\u05FF]+", "_", base)
     return base

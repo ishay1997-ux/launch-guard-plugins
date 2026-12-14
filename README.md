@@ -53,14 +53,14 @@ gemini extensions link ./antigravity/plugin-builder
 
 | # | פלאגין | גרסה | מה הוא בודק / מייצר | פקודה ב-Claude Code | פקודה ב-Antigravity / Gemini CLI |
 | :-: | :--- | :---: | :--- | :--- | :--- |
-| **1** | **`legal-compliance`** | `v11.0` | תיקון 13 לחוק הגנת הפרטיות, תקנות אבטחת מידע, חוק הספאם (30א), עוגיות/טרקרים, GDPR/CCPA/AI Act, טיוטות בעברית, ייצוא `.docx` לעו"ד ומזהי `LEG-XX` | `/legal-compliance:run` | `/legal-compliance` |
-| **2** | **`public-launch-readiness`** | `v2.0` | נגישות (`WCAG 2.2` + ת"י 5568) + **תא קליטה מובנה לרכיב הנגישות הגנרי שלך** (`assets/accessibility-widget/`), עברית ב-`RTL`/`BiDi` ומובייל, `Open Graph`/וואטסאפ/SEO ו-UX נעול-פרסונה (`REQ-PUB-XX`) | `/public-launch-readiness:run` | `/public-launch-readiness` |
-| **3** | **`engineering-release-qa`** | `v1.0` | ארכיטקטורה וכשלי AI coding, כיסוי בדיקות, אבטחת `OWASP`/`ASVS`/`RLS`, **הגנה מבוטים ו-Rate Limiting**, ביצועים, מיגרציות `Expand-Contract`, `.env.example`, `Smoke Test` ו-`Rollback` (`REL-QA-XX`) | `/engineering-release-qa:run` | `/engineering-release-qa` |
-| **4** | **`delivery-tree-orchestrator`** | `v1.1` | שאיבה דטרמיניסטית (`ingest-upstream-outputs.py`) מכל 3 פלאגיני הביקורת ← `Master PRD` ← `Epic Spec` ← כרטיסים אטומיים ו-DAG עם בעלות קבצים בלעדית (BMad v7), 1–3 בודקים `Read-Only` ורטרוספקטיבה אינקרמנטלית | `/delivery-tree-orchestrator:run` | `/delivery-tree-orchestrator` |
-| **5** | **`plugin-builder`** | `v4.0` | בנייה, שדרוג ואימות של פלאגינים חדשים עם Research Hard Gate, סקריפטי פיגום ואריזת Knowledge Pack נקי ל-NotebookLM | `/plugin-builder:run` | `/plugin-builder` |
+| **1** | **`legal-compliance`** | `v11.0` | תיקון 13 לחוק הגנת הפרטיות, תקנות אבטחת מידע, חוק הספאם (30א), עוגיות/טרקרים, GDPR/CCPA/AI Act, טיוטות בעברית, ייצוא `.docx` לעו"ד ומזהי `LEG-XX` | `/legal-compliance:audit` (`scan`, `draft`, `verify`, `drift-check`) | `/legal-compliance` |
+| **2** | **`public-launch-readiness`** | `v2.0` | נגישות (`WCAG 2.2` + ת"י 5568) + **רכיב הנגישות הגנרי ל-React מובנה** (`assets/accessibility-widget/`), עברית ב-`RTL`/`BiDi` ומובייל, `Open Graph`/וואטסאפ/SEO ו-UX נעול-פרסונה (`REQ-PUB-XX`) | `/public-launch-readiness:audit` (`scan`, `verify`, `apply`, `attach-widget`) | `/public-launch-readiness` |
+| **3** | **`engineering-release-qa`** | `v1.0` | ארכיטקטורה וכשלי AI coding, כיסוי בדיקות, אבטחת `OWASP`/`ASVS`/`RLS`, **הגנה מבוטים ו-Rate Limiting**, ביצועים, מיגרציות `Expand-Contract`, `.env.example`, `Smoke Test` ו-`Rollback` (`REL-QA-XX`) | `/engineering-release-qa:audit` (`scan`, `verify`, `apply`) | `/engineering-release-qa` |
+| **4** | **`delivery-tree-orchestrator`** | `v1.1` | שאיבה דטרמיניסטית (`ingest-upstream-outputs.py`) מכל 3 פלאגיני הביקורת ← `Master PRD` ← `Epic Spec` ← כרטיסים אטומיים ו-DAG עם בעלות קבצים בלעדית (BMad v7), 1–3 בודקים `Read-Only` ורטרוספקטיבה אינקרמנטלית | `/delivery-tree-orchestrator:ingest` (`plan`, `build`, `review`, `retro`) | `/delivery-tree-orchestrator` |
+| **5** | **`plugin-builder`** | `v4.0` | בנייה, שדרוג ואימות של פלאגינים חדשים עם Research Hard Gate, סקריפטי פיגום ואריזת Knowledge Pack נקי ל-NotebookLM | `/plugin-builder:build` (`audit`, `scaffold`, `package`) | `/plugin-builder` |
 
 ### מבנה התיקיות במאגר
-* `claude/` — 5 הפלאגינים ארוזים לפי מפרט Claude Code (`.claude-plugin/plugin.json`, `skills/run/SKILL.md`, `agents/`, `hooks/`, `scripts/`, `templates/`, `tests/`).
+* `claude/` — 5 הפלאגינים ארוזים לפי מפרט Claude Code (`.claude-plugin/plugin.json`, `skills/<action>/SKILL.md`, `references/`, `agents/`, `hooks/`, `scripts/`, `templates/`, `tests/`).
 * `antigravity/` — 5 הפלאגינים ארוזים לפי מפרט Google Antigravity ו-Gemini CLI (`gemini-extension.json`, `.agents/skills/`, `.agents/rules/`, `policies/*.toml`, `hooks.json`, `agents/`, `scripts/`, `tests/`).
 * `.claude-plugin/marketplace.json` — אינדקס Marketplace רשמי להתקנה ישירה ב-Claude Code.
 * `install.py` — מתקין אוטומטי ללא תלויות חיצוניות (`Python 3 stdlib`).
@@ -71,14 +71,14 @@ gemini extensions link ./antigravity/plugin-builder
 
 ## סדר עבודה מומלץ בפרויקט + חיבור רכיב הנגישות
 
-1. **אופציונלי — חיבור רכיב הנגישות הגנרי שלך (`public-launch-readiness`):**
-   שים את קובצי רכיב הנגישות שלך בתיקייה `claude/public-launch-readiness/assets/accessibility-widget/` (או ב-`antigravity/...`) ועדכן את `WIDGET-SPEC.yaml` ל-`slot_status: "ready"` (ראה `assets/accessibility-widget/INTEGRATION.md`).
+1. **רכיב הנגישות הגנרי בפלאגין (`public-launch-readiness`):**
+   הרכיב הגנרי ל-React (`AccessibilityWidget` v1.0.0) כבר משולב בתיקיות `claude/public-launch-readiness/assets/accessibility-widget/` ו-`antigravity/public-launch-readiness/assets/accessibility-widget/` עם `slot_status: "ready"` ב-`WIDGET-SPEC.yaml`. להחלפה או לפרטי תלויות ומגבלות, ראה `assets/accessibility-widget/INTEGRATION.md`.
 2. **הרצת 3 סריקות הביקורת על הפרויקט:**
-   * `/legal-compliance:run full` ← מפיק `compliance/privacy-manifest.json`, `gap-analysis.md` (`LEG-XX`), טיוטות בעברית ו-`lawyer-review-pack.docx`.
-   * `/public-launch-readiness:run full` ← מפיק `.launch-readiness/public-launch-prd.md` (`REQ-PUB-XX`).
-   * `/engineering-release-qa:run full` ← מפיק `.release-qa/release-readiness-report.md` (`REL-QA-XX`).
+   * `/legal-compliance:audit` ← מפיק `compliance/privacy-manifest.json`, `gap-analysis.md` (`LEG-XX`), טיוטות בעברית ו-`lawyer-review-pack.docx`.
+   * `/public-launch-readiness:audit` ← מפיק `.launch-readiness/public-launch-prd.md` (`REQ-PUB-XX`).
+   * `/engineering-release-qa:audit` ← מפיק `.release-qa/release-readiness-report.md` (`REL-QA-XX`).
 3. **פירוק לעץ כרטיסים וביצוע מבוקר:**
-   * `/delivery-tree-orchestrator:run full` ← שואב דטרמיניסטית את כל `LEG-*`, `REQ-PUB-*` ו-`REL-QA-*`, בונה `Master PRD` → `Epic Spec` → כרטיסים אטומיים, ומריץ בונה + 1–3 בודקים `Read-Only` בסשן נקי + רטרוספקטיבה בסוף כל אפיק.
+   * `/delivery-tree-orchestrator:ingest` ← שואב דטרמיניסטית את כל `LEG-*`, `REQ-PUB-*` ו-`REL-QA-*`, ואחריו `:plan` → `:build` → `:review` → `:retro`.
 
 ---
 

@@ -14,4 +14,4 @@
 
 ## Release Gate & Drift Loops
 1. **Blocker Closure Loop (`apply` -> `scan` -> `verify`):** Never declare `Go` while any `BLOCKER` remains open. After applying approved fixes, re-run `static-release-scanner.py`, `merge-release-outputs.py`, `lint-release-report.py`, and `release-red-team` until verdict is `Go` or `Conditional Go`.
-2. **Ongoing Drift Loop:** When backend/auth/API/migration/security/env-example files change later, `PostToolUse` (`check-release-drift.sh`) alerts to re-run `scan` + `verify`, and flags `/legal-compliance:run drift-check` (if PII/providers/retention changed) or `/public-launch-readiness:run scan` (if public UI/routes changed).
+2. **Ongoing Drift Loop:** When backend/auth/API/migration/security/env-example files change later, `PostToolUse` (`check-release-drift.sh`) alerts to re-run `scan` + `verify`, and flags `/legal-compliance:drift-check` (if PII/providers/retention changed) or `/public-launch-readiness:scan` (if public UI/routes changed).

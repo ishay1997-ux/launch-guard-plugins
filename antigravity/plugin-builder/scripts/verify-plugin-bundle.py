@@ -116,7 +116,7 @@ def verify_bundle(target: str) -> dict:
         if claude_plugin_name and os.path.isdir(os.path.join(target, "skills", claude_plugin_name)):
             issues.append(
                 f"Double-namespace collision: plugin '{claude_plugin_name}' contains 'skills/{claude_plugin_name}/' "
-                f"(produces '/{claude_plugin_name}:{claude_plugin_name}'); use 'skills/run/' instead"
+                f"(produces '/{claude_plugin_name}:{claude_plugin_name}'); use action-named skills like 'skills/audit/' or 'skills/scan/' instead"
             )
 
         hooks_file = os.path.join(target, "hooks", "hooks.json")
