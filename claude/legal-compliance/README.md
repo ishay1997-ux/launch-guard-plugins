@@ -1,0 +1,11 @@
+# `legal-compliance` (Claude Code Plugin v11.0.0)
+
+פלאגין לציות משפטי ופרטיות (תיקון 13, תקנות אבטחת מידע, סעיף 30א, GDPR, CCPA ו-AI Act) עם סריקת Dual-Artifact, מזהי `LEG-XX` לחיבור ישיר ל-`delivery-tree-orchestrator`, טיוטות בעברית וייצוא `.docx` לעו"ד.
+
+## אימות והפעלה
+```bash
+python3 tests/run-self-tests.py --root . --json
+claude plugin validate .
+claude --plugin-dir .
+```
+לאחר הטעינה הפעל `/legal-compliance:run full` (או `help` / `drift-check`).

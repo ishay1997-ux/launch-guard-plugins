@@ -1,0 +1,25 @@
+{
+  "ticket_id": "E01-T02",
+  "epic_id": "E01",
+  "priority": "P0",
+  "source_ids": [
+    "REQ-PUB-01"
+  ],
+  "depends_on": [
+    "E01-T01"
+  ],
+  "blocks": [],
+  "execution_mode": "serialized_db",
+  "allowed_files": [
+    "supabase/migrations/002_rls.sql"
+  ],
+  "builder_agent": "dev-ticket-builder",
+  "reviewer_tier": 3,
+  "reviewers": [
+    "code-and-spec-reviewer",
+    "security-and-data-reviewer",
+    "adversarial-red-team"
+  ],
+  "verify_cmd": "npm test -- rls",
+  "status": "DONE"
+}

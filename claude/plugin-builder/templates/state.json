@@ -1,0 +1,52 @@
+{
+  "schema_version": "4.0",
+  "plugin_name": "",
+  "version": "1.0.0",
+  "target_platforms": [
+    "claude-code",
+    "antigravity-gemini"
+  ],
+  "workspace_dir": ".plugin-builder",
+  "skip_research": false,
+  "phases": {
+    "preflight": {
+      "status": "pending",
+      "artifact": ".plugin-builder/preflight.json"
+    },
+    "research_initial": {
+      "status": "pending",
+      "artifacts": [
+        ".plugin-builder/research-brief.md",
+        ".plugin-builder/research-findings.json"
+      ]
+    },
+    "interview": {
+      "status": "pending",
+      "artifact": ".plugin-builder/interview-log.json"
+    },
+    "research_followup": {
+      "status": "pending",
+      "artifact": ".plugin-builder/blueprint.md"
+    },
+    "design": {
+      "status": "pending",
+      "artifact": ".plugin-builder/design-spec.md"
+    },
+    "build": {
+      "status": "pending",
+      "outputs": []
+    },
+    "audit_and_test": {
+      "status": "pending",
+      "verdict": null
+    },
+    "evolve": {
+      "status": "pending",
+      "artifacts": [
+        ".plugin-builder/lessons-learned.md",
+        ".plugin-builder/raw/plugin-evolve-reviewer.json"
+      ]
+    }
+  },
+  "process_improvements_applied": []
+}

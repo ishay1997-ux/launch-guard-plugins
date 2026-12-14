@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "plugin": "engineering-release-qa",
+  "version": "1.0.0",
+  "workspace_dir": ".release-qa",
+  "skip_research": false,
+  "phases": {
+    "preflight": {
+      "status": "pending",
+      "artifact": ".release-qa/preflight.json"
+    },
+    "research_initial": {
+      "status": "pending",
+      "artifacts": [
+        ".release-qa/research/standards-brief.md",
+        ".release-qa/research/standards-findings.json"
+      ]
+    },
+    "interview": {
+      "status": "pending",
+      "artifact": ".release-qa/interview-log.json"
+    },
+    "research_followup": {
+      "status": "pending"
+    },
+    "scan": {
+      "status": "pending",
+      "artifact": ".release-qa/release-manifest.json"
+    },
+    "report_draft": {
+      "status": "pending",
+      "artifact": ".release-qa/release-readiness-report.md"
+    },
+    "verify": {
+      "status": "pending",
+      "verdict": null,
+      "artifact": ".release-qa/release-red-team-report.md"
+    },
+    "apply_approved": {
+      "status": "optional_pending"
+    },
+    "evolve": {
+      "status": "pending",
+      "artifact": ".release-qa/lessons-learned.md"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "description": "Antigravity hooks: PreToolUse secret block (JSON-only stdout) + PostToolUse UI/share/RTL drift alert.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${ANTIGRAVITY_PLUGIN_ROOT:-.}/hooks/block-secrets.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|edit_file|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${ANTIGRAVITY_PLUGIN_ROOT:-.}/hooks/check-launch-drift.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

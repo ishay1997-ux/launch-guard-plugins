@@ -1,0 +1,24 @@
+{
+  "ticket_id": "E01-T01",
+  "epic_id": "E01",
+  "priority": "BLOCKER",
+  "source_ids": [
+    "REL-QA-01"
+  ],
+  "depends_on": [],
+  "blocks": [
+    "E01-T02"
+  ],
+  "execution_mode": "parallel_safe",
+  "allowed_files": [
+    "src/middleware/ratelimit.ts"
+  ],
+  "builder_agent": "dev-ticket-builder",
+  "reviewer_tier": 2,
+  "reviewers": [
+    "code-and-spec-reviewer",
+    "security-and-data-reviewer"
+  ],
+  "verify_cmd": "npm test -- ratelimit",
+  "status": "DONE"
+}

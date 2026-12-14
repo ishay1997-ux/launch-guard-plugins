@@ -1,0 +1,13 @@
+{
+  "name": "engineering-release-qa",
+  "version": "1.0.0",
+  "description": "Engineering release QA for Antigravity & Gemini CLI: architecture, tests, OWASP/ASVS AppSec, bot defense & rate limiting, migrations, Smoke & Rollback.",
+  "contextFileName": "GEMINI.md",
+  "skills": [
+    ".agents/skills/engineering-release-qa"
+  ],
+  "agents": [
+    "agents"
+  ],
+  "hooks": "hooks.json"
+}

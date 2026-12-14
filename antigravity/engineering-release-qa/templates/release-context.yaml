@@ -1,0 +1,8 @@
+# Engineering Release QA Context (.release-qa/release-context.yaml)
+scope_root: "."
+system_name: ""
+deployment_target: "vercel_supabase" # vercel_supabase | docker_selfhosted | aws | gcp | other
+public_attack_surface: "high" # low | medium | high (public auth/forms/AI endpoints)
+edge_waf_provider: "cloudflare" # cloudflare | vercel_firewall | aws_waf | none | unknown
+backup_strategy: "" # Automated daily backups + tested restore point
+allow_readonly_cli_checks: false # Only run existing npm test / pytest / npm audit if user explicitly approves

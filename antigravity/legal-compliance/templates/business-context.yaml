@@ -1,0 +1,12 @@
+# Legal Compliance Business Context (compliance/business-context.yaml)
+scope_root: "."
+company_legal_name: ""
+company_id_number: ""
+privacy_contact_email: ""
+dpo_appointed: false
+jurisdictions: "IL" # IL | EU_GDPR | US_CCPA | GLOBAL
+has_payments: false
+has_commercial_marketing: false
+has_ai_features: false
+accessibility_coordinator_name: ""
+accessibility_coordinator_contact: ""

@@ -1,0 +1,22 @@
+# Generic Accessibility Widget Slot Contract (public-launch-readiness v2.0)
+# When you ask Claude/Antigravity to attach your generic accessibility widget to this plugin,
+# it places your files in this folder (`assets/accessibility-widget/`) and updates this file.
+
+slot_status: "empty" # "empty" | "ready"
+widget_name: ""
+version: ""
+framework: "react-ts" # react-ts | react-js | vanilla-js | web-component | vue | svelte
+entry_files: []       # e.g., ["AccessibilityWidget.tsx", "accessibility-widget.css"]
+peer_dependencies: [] # e.g., ["lucide-react"] or []
+
+integration_contract:
+  mount_location: "root_layout" # root_layout | app_shell | index_html
+  required_props: []            # e.g., ["statementUrl", "language"]
+  default_statement_route: "/accessibility"
+  rtl_aware: true
+  recommended_z_index: 9999
+
+guardrails:
+  must_not_obscure_focus_wcag_2_4_11: true
+  must_not_claim_full_compliance: true
+  requires_explicit_user_approval_to_inject: true

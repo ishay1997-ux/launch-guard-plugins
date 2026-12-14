@@ -1,0 +1,8 @@
+{
+  "name": "engineering-release-qa",
+  "version": "1.0.0",
+  "description": "Engineering release QA for Claude Code: architecture, tests, OWASP/ASVS AppSec, bot defense & rate limiting, migrations, Smoke & Rollback.",
+  "author": {
+    "name": "Ishay Attias"
+  }
+}

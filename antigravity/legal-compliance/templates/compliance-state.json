@@ -1,0 +1,34 @@
+{
+  "schema_version": "11.0",
+  "plugin": "legal-compliance",
+  "version": "11.0.0",
+  "workspace_dir": "compliance",
+  "phases": {
+    "preflight": {
+      "status": "pending"
+    },
+    "research": {
+      "status": "pending"
+    },
+    "interview": {
+      "status": "pending"
+    },
+    "scan": {
+      "status": "pending",
+      "artifacts": [
+        "compliance/privacy-manifest.json",
+        "compliance/gap-analysis.md"
+      ]
+    },
+    "draft": {
+      "status": "pending"
+    },
+    "verify": {
+      "status": "pending",
+      "verdict": null
+    },
+    "evolve": {
+      "status": "pending"
+    }
+  }
+}

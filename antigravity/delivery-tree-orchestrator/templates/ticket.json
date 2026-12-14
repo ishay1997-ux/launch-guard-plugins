@@ -1,0 +1,27 @@
+{
+  "ticket_id": "E01-T01",
+  "epic_id": "E01",
+  "title": "",
+  "priority": "P0",
+  "source_ids": [
+    "REL-QA-01"
+  ],
+  "depends_on": [],
+  "blocks": [],
+  "execution_mode": "parallel_safe",
+  "allowed_files": [
+    "src/example.ts",
+    "tests/example.test.ts"
+  ],
+  "readonly_files": [
+    ".delivery-tree/epics/E01-example/epic-spec.md"
+  ],
+  "builder_agent": "dev-ticket-builder",
+  "reviewer_tier": 2,
+  "reviewers": [
+    "code-and-spec-reviewer",
+    "security-and-data-reviewer"
+  ],
+  "verify_cmd": "npm test",
+  "status": "PENDING"
+}

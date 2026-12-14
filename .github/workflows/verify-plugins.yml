@@ -1,0 +1,46 @@
+name: Verify All Plugins (82 Self-Tests & Bundle Hygiene)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run all 10 plugin self-test suites and bundle hygiene checks
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+
+          verifier = os.path.abspath("claude/plugin-builder/scripts/verify-plugin-bundle.py")
+          total_passed = 0
+          total_checks = 0
+
+          for runtime in ("claude", "antigravity"):
+              for plugin in sorted(os.listdir(runtime)):
+                  pdir = os.path.join(runtime, plugin)
+                  if not os.path.isdir(pdir):
+                      continue
+                  st = subprocess.run([sys.executable, os.path.join(pdir, "tests", "run-self-tests.py"), "--root", pdir, "--json"], text=True, capture_output=True, check=True)
+                  vr = subprocess.run([sys.executable, verifier, "--target", pdir, "--json"], text=True, capture_output=True, check=True)
+                  sd = json.loads(st.stdout)
+                  vd = json.loads(vr.stdout)
+                  assert sd["verdict"] == "PASS", f"Self-test failed: {pdir}"
+                  assert vd["verdict"] == "PASS" and not vd["issues"] and not vd["warnings"], f"Verifier failed: {pdir} -> {vd}"
+                  total_passed += sd["passed"]
+                  total_checks += sd["total"]
+                  print(f"[PASS] {pdir}: {sd['passed']}/{sd['total']} self-tests + 0 hygiene issues")
+
+          print(f"ALL VERIFIED: {total_passed}/{total_checks} checks passed!")
+          PY

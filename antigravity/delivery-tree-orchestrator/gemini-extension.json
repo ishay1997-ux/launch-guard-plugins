@@ -1,0 +1,13 @@
+{
+  "name": "delivery-tree-orchestrator",
+  "version": "1.1.0",
+  "description": "BMAD-inspired delivery tree for Antigravity & Gemini CLI: Master PRD, Epic Specs, Atomic Tickets & DAG, persona ownership, 1-3 Read-Only reviewers, and step-based retrospectives.",
+  "contextFileName": "GEMINI.md",
+  "skills": [
+    ".agents/skills/delivery-tree-orchestrator"
+  ],
+  "agents": [
+    "agents"
+  ],
+  "hooks": "hooks.json"
+}

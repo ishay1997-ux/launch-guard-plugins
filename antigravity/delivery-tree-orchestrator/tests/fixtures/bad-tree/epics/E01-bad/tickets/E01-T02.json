@@ -1,0 +1,17 @@
+{
+  "ticket_id": "E01-T02",
+  "epic_id": "E01",
+  "source_ids": [
+    "REL-QA-02"
+  ],
+  "depends_on": [],
+  "execution_mode": "parallel_safe",
+  "allowed_files": [
+    "src/shared.ts"
+  ],
+  "builder_agent": "dev-ticket-builder",
+  "reviewer_tier": 1,
+  "reviewers": [
+    "code-and-spec-reviewer"
+  ]
+}

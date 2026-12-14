@@ -1,0 +1,14 @@
+{
+  "epic_id": "E01",
+  "epic_verdict": "ACCEPTED",
+  "verified_source_ids": [
+    "REL-QA-01",
+    "REQ-PUB-01"
+  ],
+  "next_epic_adjustments": [
+    "Keep middleware shared types in epic-spec.md"
+  ],
+  "process_lessons": [
+    "2-reviewer split caught missing Retry-After header early"
+  ]
+}

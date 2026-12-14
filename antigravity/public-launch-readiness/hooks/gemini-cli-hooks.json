@@ -1,0 +1,27 @@
+{
+  "description": "Gemini CLI native hooks (BeforeTool/AfterTool) with strict JSON-only stdout.",
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "read_file|grep_search",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${extensionPath}/hooks/block-secrets.sh\""
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${extensionPath}/hooks/check-launch-drift.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

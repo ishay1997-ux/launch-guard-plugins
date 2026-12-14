@@ -1,0 +1,9 @@
+# Public Launch Readiness Context (.launch-readiness/launch-context.yaml)
+scope_root: "."
+product_name: ""
+target_persona: "" # Non-developer persona locked during Phase 1B interview
+share_channels: "whatsapp,web" # whatsapp | social | seo | app_stores
+primary_language: "he" # he | en | bilingual
+accessibility_widget_path: "" # Optional external path if not using plugin's assets/accessibility-widget/
+accessibility_statement_route: "/accessibility"
+live_browser_tools_available: "auto" # auto | playwright | lighthouse | none

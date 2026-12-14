@@ -1,0 +1,8 @@
+{
+  "name": "public-launch-readiness",
+  "version": "2.0.0",
+  "description": "Public launch readiness for Claude Code: WCAG 2.2 & widget slot, Hebrew RTL/BiDi, Open Graph/SEO, persona UX, and PRD synthesis.",
+  "author": {
+    "name": "Ishay Attias"
+  }
+}

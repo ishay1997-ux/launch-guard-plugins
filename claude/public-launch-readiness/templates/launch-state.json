@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0",
+  "plugin": "public-launch-readiness",
+  "version": "2.0.0",
+  "workspace_dir": ".launch-readiness",
+  "skip_research": false,
+  "phases": {
+    "preflight": {
+      "status": "pending",
+      "artifacts": [
+        ".launch-readiness/preflight.json",
+        ".launch-readiness/widget-slot-status.json"
+      ]
+    },
+    "research_initial": {
+      "status": "pending",
+      "artifacts": [
+        ".launch-readiness/research/standards-brief.md",
+        ".launch-readiness/research/standards-findings.json"
+      ]
+    },
+    "interview": {
+      "status": "pending",
+      "artifact": ".launch-readiness/interview-log.json"
+    },
+    "research_followup": {
+      "status": "pending"
+    },
+    "scan": {
+      "status": "pending",
+      "artifact": ".launch-readiness/launch-manifest.json"
+    },
+    "prd_draft": {
+      "status": "pending",
+      "artifact": ".launch-readiness/public-launch-prd.md"
+    },
+    "verify": {
+      "status": "pending",
+      "verdict": null,
+      "artifact": ".launch-readiness/launch-red-team-report.md"
+    },
+    "apply_approved": {
+      "status": "optional_pending"
+    },
+    "evolve": {
+      "status": "pending",
+      "artifact": ".launch-readiness/lessons-learned.md"
+    }
+  }
+}

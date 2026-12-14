@@ -1,0 +1,8 @@
+{
+  "name": "delivery-tree-orchestrator",
+  "version": "1.1.0",
+  "description": "BMAD-inspired delivery tree for Claude Code: Master PRD, Epic Specs, Atomic Tickets & DAG, persona ownership, 1-3 Read-Only reviewers, and step-based retrospectives.",
+  "author": {
+    "name": "Ishay Attias"
+  }
+}
