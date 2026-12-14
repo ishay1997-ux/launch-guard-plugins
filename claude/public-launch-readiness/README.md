@@ -21,4 +21,4 @@ python3 tests/run-self-tests.py --root . --json
 claude plugin validate .
 claude --plugin-dir .
 ```
-לאחר הטעינה הפעל `/public-launch-readiness:audit` (או `:scan`, `:verify`, `:apply`, `:attach-widget`).
+לאחר הטעינה הפעל `/public-launch-readiness:full` להרצה מלאה (או פקודה ממוקדת: `:audit`, `:scan`, `:verify`, `:apply`, `:attach-widget`).

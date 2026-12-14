@@ -6,4 +6,4 @@
 ```bash
 python3 tests/run-self-tests.py --root . --json
 ```
-לאחר מכן הפעל `/delivery-tree-orchestrator full` (או `help` / `ingest`).
+לאחר מכן הפעל `/delivery-tree-orchestrator launch-all` (להרצת כל 4 הפלאגינים ברצף), `/delivery-tree-orchestrator full` (עץ הביצוע המלא), או `help` / `ingest`.

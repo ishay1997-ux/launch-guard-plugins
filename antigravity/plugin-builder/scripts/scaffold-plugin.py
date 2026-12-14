@@ -28,14 +28,27 @@ def scaffold_claude(out_dir: str, slug: str, description: str, version: str) -> 
     write_lf(p, json.dumps({"name": slug, "version": version, "description": description}, indent=2, ensure_ascii=False) + "\n")
     created.append(p)
 
+    full_md = f"""---
+name: full
+description: "{description}"
+---
+
+# {slug} (`/{slug}:full`)
+
+Run the complete gated workflow end-to-end (`preflight` -> `research` -> `interview` -> `scan` -> `verify`).
+"""
+    p = os.path.join(out_dir, "skills", "full", "SKILL.md")
+    write_lf(p, full_md)
+    created.append(p)
+
     skill_md = f"""---
 name: audit
-description: "{description}"
+description: "Run targeted audit/scan workflow for {slug}."
 ---
 
 # {slug} (`/{slug}:audit`)
 
-Replace this scaffold with your gated workflow (`preflight`, `research`, `interview`, `scan`, `verify`) and split dedicated actions into `skills/<action>/SKILL.md` (e.g., `scan`, `verify`, `apply`).
+Replace this scaffold with your targeted audit stage and split additional actions into `skills/<action>/SKILL.md` (e.g., `scan`, `verify`, `apply`).
 """
     p = os.path.join(out_dir, "skills", "audit", "SKILL.md")
     write_lf(p, skill_md)
