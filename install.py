@@ -314,23 +314,41 @@ def install_antigravity_global(repo_root: str, plugins_root: str, plugins: list)
     }
 
 
-def install_claude(repo_root: str, plugins: list, dry_run: bool = False) -> dict:
-    commands = [["claude", "plugin", "marketplace", "add", repo_root]]
-    for pname in plugins:
-        commands.append(["claude", "plugin", "install", f"{pname}@launch-guard-plugins"])
-
+def install_claude(repo_root: str, plugins: list, dry_run: bool = False, scope: str = "user") -> dict:
     cli_available = shutil.which("claude") is not None
+    marketplace_configured = False
+    if cli_available and not dry_run:
+        lp = subprocess.run(["claude", "plugin", "marketplace", "list", "--json"], text=True, capture_output=True)
+        if lp.returncode == 0 and lp.stdout.strip():
+            try:
+                mp_list = json.loads(lp.stdout)
+                marketplace_configured = any(
+                    isinstance(m, dict) and m.get("name") == "launch-guard-plugins" for m in mp_list
+                )
+            except Exception:
+                marketplace_configured = False
+
+    marketplace_cmd = (
+        ["claude", "plugin", "marketplace", "update", "launch-guard-plugins"]
+        if marketplace_configured
+        else ["claude", "plugin", "marketplace", "add", repo_root, "--scope", scope]
+    )
+    commands = [marketplace_cmd]
+    for pname in plugins:
+        commands.append(["claude", "plugin", "install", f"{pname}@launch-guard-plugins", "--scope", scope])
+
     executed = []
     if cli_available and not dry_run:
         for cmd in commands:
             pr = subprocess.run(cmd, text=True, capture_output=True)
             executed.append({"cmd": " ".join(cmd), "returncode": pr.returncode, "stdout": pr.stdout.strip(), "stderr": pr.stderr.strip()})
             if pr.returncode != 0:
-                return {"status": "error", "runtime": "claude", "cli_available": True, "executed": executed}
+                return {"status": "error", "runtime": "claude", "scope": scope, "cli_available": True, "executed": executed}
 
     return {
         "status": "ok",
         "runtime": "claude",
+        "scope": scope,
         "cli_available": cli_available,
         "dry_run": dry_run or not cli_available,
         "commands": [" ".join(c) for c in commands],
@@ -368,6 +386,7 @@ def main() -> int:
     ap.add_argument("--runtime", choices=["claude", "antigravity", "antigravity-global", "gemini-cli"], required=True)
     ap.add_argument("--target", default="", help="Target project directory (antigravity) or global plugins root (antigravity-global, defaults to ~/.gemini/config/plugins)")
     ap.add_argument("--plugins", default="all", help="Comma-separated plugin names or 'all'")
+    ap.add_argument("--scope", choices=["user", "project", "local"], default="user", help="Claude Code install scope (default: user)")
     ap.add_argument("--dry-run", action="store_true", help="Print planned commands without executing CLI")
     ap.add_argument("--json", action="store_true", help="Emit JSON result")
     args = ap.parse_args()
@@ -389,7 +408,7 @@ def main() -> int:
         target = os.path.abspath(args.target) if args.target else default_plugins_root
         res = install_antigravity_global(repo_root, target, selected)
     elif args.runtime == "claude":
-        res = install_claude(repo_root, selected, dry_run=args.dry_run)
+        res = install_claude(repo_root, selected, dry_run=args.dry_run, scope=args.scope)
     else:
         res = install_gemini_cli(repo_root, selected, dry_run=args.dry_run)
 

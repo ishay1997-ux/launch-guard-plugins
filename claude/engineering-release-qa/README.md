@@ -19,3 +19,8 @@ claude plugin validate .
 claude --plugin-dir .
 ```
 לאחר הטעינה הפעל `/engineering-release-qa:full` להרצה מלאה (או פקודה ממוקדת: `:audit`, `:scan`, `:verify`, `:apply`).
+
+## התקנה ישירה מ-GitHub
+```text
+/plugin install engineering-release-qa --marketplace ishay1997-ux/launch-guard-plugins
+```

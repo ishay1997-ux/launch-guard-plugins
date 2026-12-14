@@ -5,38 +5,38 @@
   },
   "metadata": {
     "description": "Modular multi-agent plugin suite for pre-launch legal compliance, public launch/RTL/accessibility readiness, engineering/AppSec/bot QA, BMAD delivery trees, and plugin architecture.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "plugin-builder",
       "source": "./claude/plugin-builder",
       "description": "Gated AI plugin architect & process improver with Research Hard Gate, scaffolding, verification, and NotebookLM packaging.",
-      "version": "4.0.0"
+      "version": "4.1.0"
     },
     {
       "name": "legal-compliance",
       "source": "./claude/legal-compliance",
       "description": "Israeli & global privacy/legal compliance (Amendment 13, Security Regs, 30A Spam, GDPR, AI Act), Hebrew drafts + DOCX, and LEG-XX gaps.",
-      "version": "11.0.0"
+      "version": "11.1.0"
     },
     {
       "name": "public-launch-readiness",
       "source": "./claude/public-launch-readiness",
       "description": "WCAG 2.2/IS 5568 & generic accessibility widget slot, Hebrew RTL/BiDi/mobile, Open Graph/SEO/stores, persona-locked UX, and REQ-PUB-XX PRD.",
-      "version": "2.0.0"
+      "version": "2.1.0"
     },
     {
       "name": "engineering-release-qa",
       "source": "./claude/engineering-release-qa",
       "description": "Architecture & AI-code quality, test coverage, OWASP/ASVS AppSec, bot defense & rate limiting, migrations, Smoke & Rollback (REL-QA-XX).",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "delivery-tree-orchestrator",
       "source": "./claude/delivery-tree-orchestrator",
       "description": "Deterministic upstream intake + BMAD-inspired delivery tree (Master PRD -> Epic Specs -> Atomic Tickets & DAG), 1-3 Read-Only reviewers, and retro gates.",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }

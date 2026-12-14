@@ -1,6 +1,6 @@
 {
   "name": "public-launch-readiness",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Public launch readiness for Antigravity & Gemini CLI: WCAG 2.2 & widget slot, Hebrew RTL/BiDi, Open Graph/SEO, persona UX, and PRD synthesis.",
   "contextFileName": "GEMINI.md",
   "skills": [

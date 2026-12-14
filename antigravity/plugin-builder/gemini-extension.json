@@ -1,6 +1,6 @@
 {
   "name": "plugin-builder",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Gated AI plugin architect & process improver for Google Antigravity, Gemini CLI, Claude Code, and NotebookLM packs.",
   "contextFileName": "GEMINI.md",
   "skills": [

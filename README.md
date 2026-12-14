@@ -11,19 +11,26 @@
 
 אם שלחו לך קישור למאגר הזה וביקשו ממך להתקין אותו (או אם אתה סוכן AI ב-Claude Code / Antigravity / Gemini CLI), בצע לפי הסביבה שלך:
 
-### 1. התקנה ב-Claude Code
-מתוך תיקיית הריפו לאחר `git clone`, הרץ את סקריפט ההתקנה (או את פקודות ה-CLI ישירות):
+### 1. התקנה ב-Claude Code (כל הפלאגינים או בחירה של פלאגין/ים ספציפיים)
+**אפשרות א׳ — ישירות מ-GitHub (בלי `git clone` בכלל):**
 ```bash
-# התקנת כל 5 הפלאגינים דרך ה-Marketplace המקומי שבמאגר
-python3 install.py --runtime claude --plugins all --json
+# 1. הוספת ה-Marketplace (חד-פעמי):
+claude plugin marketplace add ishay1997-ux/launch-guard-plugins
 
-# או ישירות דרך Claude Code CLI (מתוך שורש הריפו):
-claude plugin marketplace add .
+# 2. התקנת כל 5 הפלאגינים או רק חלק (למשל 2 מתוכם):
 claude plugin install legal-compliance@launch-guard-plugins
 claude plugin install public-launch-readiness@launch-guard-plugins
-claude plugin install engineering-release-qa@launch-guard-plugins
-claude plugin install delivery-tree-orchestrator@launch-guard-plugins
-claude plugin install plugin-builder@launch-guard-plugins
+# או מתוך צ'אט Claude Code בפקודה אחת לכל פלאגין:
+# /plugin install public-launch-readiness --marketplace ishay1997-ux/launch-guard-plugins
+```
+
+**אפשרות ב׳ — מתוך הריפו המקומי עם `install.py`:**
+```bash
+# התקנת כל 5 הפלאגינים:
+python3 install.py --runtime claude --plugins all --json
+
+# או התקנה סלקטיבית של פלאגינים בודדים (למשל רק 2):
+python3 install.py --runtime claude --plugins legal-compliance,public-launch-readiness --json
 
 # טעינה חד-פעמית בלי התקנה גלובלית:
 claude --plugin-dir ./claude/public-launch-readiness

@@ -9,3 +9,8 @@ claude plugin validate .
 claude --plugin-dir .
 ```
 לאחר הטעינה הפעל `/legal-compliance:full` להרצה מלאה (או פקודה ממוקדת: `:audit`, `:scan`, `:draft`, `:verify`, `:drift-check`).
+
+## התקנה ישירה מ-GitHub
+```text
+/plugin install legal-compliance --marketplace ishay1997-ux/launch-guard-plugins
+```

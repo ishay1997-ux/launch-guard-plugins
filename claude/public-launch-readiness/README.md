@@ -22,3 +22,8 @@ claude plugin validate .
 claude --plugin-dir .
 ```
 לאחר הטעינה הפעל `/public-launch-readiness:full` להרצה מלאה (או פקודה ממוקדת: `:audit`, `:scan`, `:verify`, `:apply`, `:attach-widget`).
+
+## התקנה ישירה מ-GitHub
+```text
+/plugin install public-launch-readiness --marketplace ishay1997-ux/launch-guard-plugins
+```

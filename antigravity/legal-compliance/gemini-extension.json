@@ -1,6 +1,6 @@
 {
   "name": "legal-compliance",
-  "version": "11.0.0",
+  "version": "11.1.0",
   "description": "Israeli & global privacy/legal compliance for Antigravity & Gemini CLI: Amendment 13, Security Regs, 30A Spam, GDPR, AI Act, Hebrew drafts + DOCX, and LEG-XX gaps.",
   "contextFileName": "GEMINI.md",
   "skills": [

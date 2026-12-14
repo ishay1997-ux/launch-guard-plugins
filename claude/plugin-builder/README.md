@@ -19,3 +19,8 @@ claude plugin validate .
 claude --plugin-dir .
 ```
 בתוך Claude Code הפעל `/plugin-builder:full` להרצה מלאה (או `:build`, `:audit`, `:scaffold`, `:package`).
+
+## התקנה ישירה מ-GitHub
+```text
+/plugin install plugin-builder --marketplace ishay1997-ux/launch-guard-plugins
+```
