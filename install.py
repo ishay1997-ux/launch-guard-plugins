@@ -20,6 +20,57 @@ ALL_PLUGINS = [
     "plugin-builder",
 ]
 
+PLUGIN_DISPLAY_META = {
+    "legal-compliance": {
+        "displayName": "Legal Compliance",
+        "suggestedPrompts": [
+            "Run /legal-compliance full on this project",
+            "Run /legal-compliance scan and generate gap-analysis.md",
+            "Run /legal-compliance drift-check after consent or payment changes",
+        ],
+    },
+    "public-launch-readiness": {
+        "displayName": "Public Launch Readiness",
+        "suggestedPrompts": [
+            "Run /public-launch-readiness full on this project",
+            "Check accessibility, RTL, Open Graph and the bundled AccessibilityWidget",
+            "Run /public-launch-readiness apply after I approve public-launch-prd.md",
+        ],
+    },
+    "engineering-release-qa": {
+        "displayName": "Engineering Release QA",
+        "suggestedPrompts": [
+            "Run /engineering-release-qa full on this project",
+            "Audit OWASP/ASVS security, bot protection, rate limiting, and migrations",
+            "Verify release readiness and generate Smoke Test + Rollback plan",
+        ],
+    },
+    "delivery-tree-orchestrator": {
+        "displayName": "Delivery Tree Orchestrator",
+        "suggestedPrompts": [
+            "Run /launch-all to execute all 4 Launch Guard plugins end-to-end",
+            "Run /delivery-tree-orchestrator ingest and build the Master PRD + tickets",
+            "Run /delivery-tree-orchestrator full on the current specifications",
+        ],
+    },
+    "plugin-builder": {
+        "displayName": "Plugin Builder",
+        "suggestedPrompts": [
+            "Run /plugin-builder full to design and build a new modular plugin",
+            "Audit an existing plugin bundle with verify-plugin-bundle.py",
+            "Package curated markdown docs into a NotebookLM Knowledge Pack",
+        ],
+    },
+}
+
+
+def strip_frontmatter(text: str) -> str:
+    if text.startswith("---\n"):
+        parts = text.split("\n---\n", 1)
+        if len(parts) == 2:
+            return parts[1].lstrip("\n")
+    return text
+
 
 def copy_tree_no_clobber(src: str, dst: str) -> int:
     count = 0
@@ -112,6 +163,157 @@ def install_antigravity(repo_root: str, target_project: str, plugins: list) -> d
     }
 
 
+def install_antigravity_global(repo_root: str, plugins_root: str, plugins: list) -> dict:
+    """Install native Antigravity global plugin bundles under ~/.gemini/config/plugins/<name>/."""
+    os.makedirs(plugins_root, exist_ok=True)
+    installed = []
+
+    for pname in plugins:
+        src = os.path.join(repo_root, "antigravity", pname)
+        if not os.path.isdir(src):
+            raise FileNotFoundError(f"Plugin not found: {src}")
+
+        dst = os.path.join(plugins_root, pname)
+        dst_posix = dst.replace("\\", "/")
+        os.makedirs(dst, exist_ok=True)
+
+        # 1. Generate native Antigravity plugin.json
+        ext_path = os.path.join(src, "gemini-extension.json")
+        ext_data = json.load(open(ext_path, encoding="utf-8")) if os.path.isfile(ext_path) else {}
+        meta = PLUGIN_DISPLAY_META.get(pname, {})
+        plugin_json = {
+            "name": pname,
+            "displayName": meta.get("displayName", pname),
+            "version": ext_data.get("version", "1.0.0"),
+            "description": ext_data.get("description", ""),
+            "author": {"name": "Ishay Attias"},
+            "repository": "https://github.com/ishay1997-ux/launch-guard-plugins",
+            "suggestedPrompts": meta.get("suggestedPrompts", []),
+        }
+        with open(os.path.join(dst, "plugin.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(plugin_json, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+
+        # 2. Copy non-colliding plugin assets/scripts/templates/agents/policies
+        for sub in ("agents", "scripts", "templates", "assets", "policies"):
+            sp = os.path.join(src, sub)
+            if os.path.isdir(sp):
+                copy_tree_no_clobber(sp, os.path.join(dst, sub))
+
+        # Antigravity's native plugin loader requires `tools:` in agents/*.md to be a YAML list.
+        agents_dst = os.path.join(dst, "agents")
+        if os.path.isdir(agents_dst):
+            for fn in sorted(os.listdir(agents_dst)):
+                if fn.endswith(".md"):
+                    afp = os.path.join(agents_dst, fn)
+                    atxt = open(afp, encoding="utf-8").read().replace("\r\n", "\n")
+                    lines = atxt.split("\n")
+                    out_lines = []
+                    in_fm = False
+                    for idx, ln in enumerate(lines):
+                        if idx == 0 and ln.strip() == "---":
+                            in_fm = True
+                            out_lines.append(ln)
+                        elif in_fm and ln.strip() == "---":
+                            in_fm = False
+                            out_lines.append(ln)
+                        elif in_fm and ln.startswith("tools:") and "," in ln or (in_fm and ln.startswith("tools:") and ln.split(":", 1)[1].strip()):
+                            raw_tools = [t.strip() for t in ln.split(":", 1)[1].split(",") if t.strip()]
+                            out_lines.append("tools:")
+                            for t in raw_tools:
+                                out_lines.append(f"  - {t}")
+                        else:
+                            out_lines.append(ln)
+                    with open(afp, "w", encoding="utf-8", newline="\n") as f:
+                        f.write("\n".join(out_lines))
+
+        # 3. Copy skills under <dst>/skills/ and rewrite extension root paths to absolute plugin path
+        skills_src = os.path.join(src, ".agents", "skills")
+        skills_dst = os.path.join(dst, "skills")
+        if os.path.isdir(skills_src):
+            copy_tree_no_clobber(skills_src, skills_dst)
+            for r, _, fns in os.walk(skills_dst):
+                for fn in fns:
+                    if fn.endswith(".md"):
+                        fp = os.path.join(r, fn)
+                        txt = open(fp, encoding="utf-8").read().replace("\r\n", "\n")
+                        txt = (
+                            txt.replace("<EXTENSION_ROOT>", dst_posix)
+                            .replace("${ANTIGRAVITY_PLUGIN_ROOT:-.}", dst_posix)
+                            .replace(f".agents/skills/{pname}/references/", f"{dst_posix}/skills/{pname}/references/")
+                        )
+                        with open(fp, "w", encoding="utf-8", newline="\n") as f:
+                            f.write(txt)
+
+        # Add standalone /launch-all shortcut skill inside delivery-tree-orchestrator
+        if pname == "delivery-tree-orchestrator":
+            launch_all_dir = os.path.join(skills_dst, "launch-all")
+            os.makedirs(launch_all_dir, exist_ok=True)
+            launch_all_md = (
+                "---\n"
+                "name: launch-all\n"
+                'description: "Master orchestrator: runs legal-compliance, public-launch-readiness, engineering-release-qa, and delivery-tree-orchestrator end-to-end."\n'
+                "---\n\n"
+                "# Master Launch Guard Pipeline (`/launch-all`)\n\n"
+                "Run all 4 Launch Guard plugins sequentially on the active project, pausing ONLY at required user interviews and approval gates:\n"
+                "1. Run `/legal-compliance full` -> `compliance/` (`LEG-XX`).\n"
+                "2. Run `/public-launch-readiness full` -> `.launch-readiness/` (`REQ-PUB-XX`, checking the bundled `AccessibilityWidget`).\n"
+                "3. Run `/engineering-release-qa full` -> `.release-qa/` (`REL-QA-XX`).\n"
+                f"4. Run `/delivery-tree-orchestrator ingest` (`{dst_posix}/scripts/ingest-upstream-outputs.py`) -> `prd` -> `spec` -> `slice`, then halt for explicit user approval before code edits.\n"
+            )
+            with open(os.path.join(launch_all_dir, "SKILL.md"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(launch_all_md)
+
+        # 4. Consolidate rules into plain-markdown rules/AGENTS.md (no frontmatter per Antigravity plugin spec)
+        rule_parts = []
+        gm = os.path.join(src, "GEMINI.md")
+        if os.path.isfile(gm):
+            rule_parts.append(open(gm, encoding="utf-8").read().replace("\r\n", "\n").strip())
+        rules_src = os.path.join(src, ".agents", "rules")
+        if os.path.isdir(rules_src):
+            for fn in sorted(os.listdir(rules_src)):
+                if fn.endswith(".md"):
+                    raw_rule = open(os.path.join(rules_src, fn), encoding="utf-8").read().replace("\r\n", "\n")
+                    rule_parts.append(strip_frontmatter(raw_rule).strip())
+        if rule_parts:
+            os.makedirs(os.path.join(dst, "rules"), exist_ok=True)
+            with open(os.path.join(dst, "rules", "AGENTS.md"), "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n\n---\n\n".join(p for p in rule_parts if p) + "\n")
+
+        # 5. Copy hook scripts & rewrite root hooks.json to point to installed plugin dir
+        hp_dir = os.path.join(src, "hooks")
+        if os.path.isdir(hp_dir):
+            os.makedirs(os.path.join(dst, "hooks"), exist_ok=True)
+            for fn in sorted(os.listdir(hp_dir)):
+                if fn.endswith(".sh"):
+                    shutil.copy2(os.path.join(hp_dir, fn), os.path.join(dst, "hooks", fn))
+
+        hj_path = os.path.join(src, "hooks.json")
+        if os.path.isfile(hj_path):
+            hdata = json.load(open(hj_path, encoding="utf-8"))
+            for event in ("PreToolUse", "PostToolUse"):
+                for entry in hdata.get("hooks", {}).get(event, []):
+                    for hk in entry.get("hooks", []):
+                        hk["command"] = hk.get("command", "").replace("${ANTIGRAVITY_PLUGIN_ROOT:-.}", dst_posix)
+            with open(os.path.join(dst, "hooks.json"), "w", encoding="utf-8", newline="\n") as f:
+                json.dump(hdata, f, indent=2, ensure_ascii=False)
+                f.write("\n")
+
+        # 6. Copy README.md
+        rm = os.path.join(src, "README.md")
+        if os.path.isfile(rm):
+            shutil.copy2(rm, os.path.join(dst, "README.md"))
+
+        installed.append({"plugin": pname, "dir": dst})
+
+    return {
+        "status": "ok",
+        "runtime": "antigravity-global",
+        "plugins_root": plugins_root,
+        "installed_plugins": installed,
+    }
+
+
 def install_claude(repo_root: str, plugins: list, dry_run: bool = False) -> dict:
     commands = [["claude", "plugin", "marketplace", "add", repo_root]]
     for pname in plugins:
@@ -163,8 +365,8 @@ def install_gemini_cli(repo_root: str, plugins: list, dry_run: bool = False) -> 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Install launch-guard-plugins for Claude Code, Antigravity, or Gemini CLI.")
-    ap.add_argument("--runtime", choices=["claude", "antigravity", "gemini-cli"], required=True)
-    ap.add_argument("--target", default=".", help="Target project directory (required for --runtime antigravity)")
+    ap.add_argument("--runtime", choices=["claude", "antigravity", "antigravity-global", "gemini-cli"], required=True)
+    ap.add_argument("--target", default="", help="Target project directory (antigravity) or global plugins root (antigravity-global, defaults to ~/.gemini/config/plugins)")
     ap.add_argument("--plugins", default="all", help="Comma-separated plugin names or 'all'")
     ap.add_argument("--dry-run", action="store_true", help="Print planned commands without executing CLI")
     ap.add_argument("--json", action="store_true", help="Emit JSON result")
@@ -180,7 +382,12 @@ def main() -> int:
             ap.error(f"Unknown plugin(s): {unknown}. Valid options: {ALL_PLUGINS}")
 
     if args.runtime == "antigravity":
-        res = install_antigravity(repo_root, os.path.abspath(args.target), selected)
+        target = os.path.abspath(args.target or ".")
+        res = install_antigravity(repo_root, target, selected)
+    elif args.runtime == "antigravity-global":
+        default_plugins_root = os.path.join(os.path.expanduser("~"), ".gemini", "config", "plugins")
+        target = os.path.abspath(args.target) if args.target else default_plugins_root
+        res = install_antigravity_global(repo_root, target, selected)
     elif args.runtime == "claude":
         res = install_claude(repo_root, selected, dry_run=args.dry_run)
     else:

@@ -29,8 +29,16 @@ claude plugin install plugin-builder@launch-guard-plugins
 claude --plugin-dir ./claude/public-launch-readiness
 ```
 
-### 2. התקנה ב-Google Antigravity (לפרויקט יעד בלי דריסת קבצים)
-> **חשוב:** אל תעתיק ידנית את כל 5 תיקיות `antigravity/*` אחת על השנייה, כדי ש-`GEMINI.md`, `hooks.json` ו-`templates/` לא ידרסו זה את זה. השתמש בסקריפט המיזוג המובנה:
+### 2. התקנה ב-Google Antigravity (גלובלית לכל המחשב או לפרויקט ספציפי)
+> **חשוב:** אל תעתיק ידנית את תיקיות `antigravity/*` אחת על השנייה, כדי ש-`GEMINI.md`, `hooks.json` ו-`templates/` לא ידרסו זה את זה.
+
+**א. התקנה גלובלית ב-Antigravity (מומלץ — זמין בכל הפרויקטים תחת `~/.gemini/config/plugins/`):**
+```bash
+python3 install.py --runtime antigravity-global --plugins all --json
+```
+הסקריפט אורז את 5 הפלאגינים בפורמט המקורי של Antigravity (`plugin.json`, `skills/`, `agents/`, `rules/AGENTS.md`, `hooks.json`, `scripts/`, `assets/`) כולל פקודת `/launch-all`.
+
+**ב. התקנה לתוך פרויקט יעד ספציפי (`.agents/` + `GEMINI.md`):**
 ```bash
 python3 install.py --runtime antigravity --target /path/to/your-project --plugins all --json
 ```
