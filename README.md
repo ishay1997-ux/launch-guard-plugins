@@ -16,7 +16,7 @@
 
 ---
 
-`launch-guard-plugins` turns pre-launch readiness into a deterministic, multi-agent engineering pipeline—covering **privacy & legal compliance**, **accessibility / RTL / SEO / UX**, **AppSec / bot defense / database migrations**, and **BMAD-inspired delivery execution** with strict secret isolation and cold-start Red-Team verification.
+`launch-guard-plugins` turns pre-launch readiness into a deterministic, multi-agent engineering pipeline—covering **privacy & legal compliance**, **accessibility / RTL / SEO / UX**, **AppSec / bot defense / database migrations**, and **persona-owned delivery execution** with strict secret isolation and cold-start Red-Team verification.
 
 ```mermaid
 flowchart LR
@@ -106,7 +106,7 @@ gemini extensions link ./antigravity/plugin-builder
 | **1** | **[`legal-compliance`](claude/legal-compliance/)** | `v11.1.0` | Israeli Privacy Amendment 13, Security Regs, Anti-Spam §30A, GDPR/CCPA/AI Act, Hebrew drafts, lawyer `.docx` export (`LEG-XX`) | `/legal-compliance:full` (`audit`, `scan`, `draft`, `verify`, `drift-check`) | `/legal-compliance` |
 | **2** | **[`public-launch-readiness`](claude/public-launch-readiness/)** | `v2.1.0` | WCAG 2.2 + IS 5568, **bundled React accessibility widget** (`assets/accessibility-widget/`), RTL/BiDi & mobile, Open Graph/SEO, persona-locked UX (`REQ-PUB-XX`) | `/public-launch-readiness:full` (`audit`, `scan`, `verify`, `apply`, `attach-widget`) | `/public-launch-readiness` |
 | **3** | **[`engineering-release-qa`](claude/engineering-release-qa/)** | `v1.1.0` | Architecture & AI-code quality, test coverage, OWASP/ASVS, RLS/IDOR, bot defense & rate limiting, `Expand-Contract` migrations, `.env.example`, Smoke & Rollback (`REL-QA-XX`) | `/engineering-release-qa:full` (`audit`, `scan`, `verify`, `apply`) | `/engineering-release-qa` |
-| **4** | **[`delivery-tree-orchestrator`](claude/delivery-tree-orchestrator/)** | `v1.2.0` | **Master `:launch-all` orchestrator** + deterministic intake from all 3 audit plugins → `Master PRD` → `Epic Spec` → Atomic Tickets & DAG (BMAD v7), 1–3 Read-Only reviewers & retro gates | `/delivery-tree-orchestrator:launch-all` / `:full` (`ingest`, `plan`, `build`, `review`, `retro`) | `/delivery-tree-orchestrator` (`launch-all`) |
+| **4** | **[`delivery-tree-orchestrator`](claude/delivery-tree-orchestrator/)** | `v1.2.0` | **Master `:launch-all` orchestrator** + deterministic intake from all 3 audit plugins → `Master PRD` → `Epic Spec` → Atomic Tickets & DAG, 1–3 Read-Only reviewers & incremental retro gates | `/delivery-tree-orchestrator:launch-all` / `:full` (`ingest`, `plan`, `build`, `review`, `retro`) | `/delivery-tree-orchestrator` (`launch-all`) |
 | **5** | **[`plugin-builder`](claude/plugin-builder/)** | `v4.1.0` | Multi-agent plugin design, Research Hard Gate, dual-runtime scaffolding, bundle hygiene verification & clean NotebookLM knowledge packs | `/plugin-builder:full` (`build`, `audit`, `scaffold`, `package`) | `/plugin-builder` |
 
 ---

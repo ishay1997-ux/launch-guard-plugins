@@ -94,7 +94,7 @@ def install_antigravity(repo_root: str, target_project: str, plugins: list) -> d
     seen_commands = {"PreToolUse": set(), "PostToolUse": set()}
     gemini_sections = [
         "# Launch Guard Plugins (Installed Suite)\n\n"
-        "Installed modular multi-agent plugins for pre-launch compliance, accessibility/RTL/UX, engineering/AppSec/bot QA, BMAD delivery trees, and plugin architecture.\n"
+        "Installed modular multi-agent plugins for pre-launch compliance, accessibility/RTL/UX, engineering/AppSec/bot QA, structured delivery trees, and plugin architecture.\n"
     ]
     installed = []
 
